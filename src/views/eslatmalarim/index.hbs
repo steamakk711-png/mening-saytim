@@ -1,0 +1,75 @@
+<div class="head">
+  <div><h1>Eslatmalarim</h1><span class="muted">Kalendardan kunni tanlang, vaqtni belgilang — o'sha vaqtda saytda va Telegramda eslatma keladi</span></div>
+</div>
+<div class="grid two">
+  <section class="card">
+    <div class="cal-head">
+      <a class="btn btn-sm" href="/eslatmalarim?oy={{kal.oldin}}" aria-label="Oldingi oy">‹</a>
+      <h2 class="mb0">{{kal.oyNomi}}</h2>
+      <a class="btn btn-sm" href="/eslatmalarim?oy={{kal.keyin}}" aria-label="Keyingi oy">›</a>
+    </div>
+    <div class="cal-grid" role="grid">
+      {{#each kal.hafta}}<div class="cal-dow">{{this}}</div>{{/each}}
+      {{#each kal.kunlar}}
+        {{#if bosh}}<div class="cal-empty"></div>
+        {{else}}<a class="cal-day {{#if bugun}}today{{/if}} {{#if tanlangan}}sel{{/if}}" href="{{href}}" aria-label="{{ymd}}">
+          <span class="cal-n">{{raqam}}</span>
+          {{#if n}}<span class="cal-dot {{#if majburiy}}m{{else}}{{#if zarur}}z{{/if}}{{/if}}" title="{{n}} ta eslatma">{{n}}</span>{{/if}}
+          {{#if navbat}}<span class="cal-nav" title="Navbat bor">●</span>{{/if}}
+        </a>{{/if}}
+      {{/each}}
+    </div>
+    <p class="hint">Raqam — eslatmalar soni (<span class="cal-dot">oddiy</span> <span class="cal-dot z">zarur</span> <span class="cal-dot m">majburiy</span>), ko'k nuqta — navbatingiz bor kun.</p>
+  </section>
+
+  <section class="card">
+    <h2>Yangi eslatma</h2>
+    <form method="post" action="/eslatmalarim">
+      {{> csrf}}
+      <div class="row">
+        <div class="field"><label for="sana">Kun</label><input type="date" id="sana" name="sana" value="{{forma.sana}}" min="{{bugun}}" required></div>
+        <div class="field"><label for="soat">Soat</label><input type="time" id="soat" name="soat" value="{{forma.soat}}" required></div>
+      </div>
+      <div class="field"><label for="sarlavha">Nima haqida eslatilsin</label><input type="text" id="sarlavha" name="sarlavha" maxlength="200" required placeholder="Masalan: Hujjatlarni dekanatga topshirish"></div>
+      <div class="field"><label for="matn">Izoh (ixtiyoriy)</label><textarea id="matn" name="matn" rows="2" maxlength="2000"></textarea></div>
+      <fieldset class="levels">
+        <legend>Daraja</legend>
+        {{#each turlar}}
+          <label class="level"><input type="radio" name="turi" value="{{v}}" {{#if (eq v ../forma.turi)}}checked{{/if}}>
+            <span><b>{{belgi}} {{label}}</b>
+              <small>{{#if (eq v 'oddiy')}}Bir marta eslatadi.{{/if}}{{#if (eq v 'zarur')}}O'qimasangiz 30 daqiqadan keyin yana eslatadi.{{/if}}{{#if (eq v 'majburiy')}}«Tushundim» bosmaguningizcha har 15 daqiqada eslatadi, saytda banner turadi.{{/if}}</small></span></label>
+        {{/each}}
+      </fieldset>
+      <button class="btn-primary" type="submit">Eslatma qo'yish</button>
+    </form>
+  </section>
+</div>
+
+<section class="card flush">
+  <div class="card mb0 spread"><h2 class="mb0">{{#if kun}}{{sana kun}} kuni{{else}}Kelgusi eslatmalarim{{/if}}</h2>{{#if kun}}<a class="btn btn-sm" href="/eslatmalarim">Hammasi</a>{{/if}}</div>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Vaqt</th><th>Eslatma</th><th>Daraja</th><th>Holat</th><th></th></tr></thead>
+    <tbody>{{#each royxat}}<tr id="e{{id}}">
+      <td data-l="Vaqt" class="nowrap">{{qachon}}</td>
+      <td data-l="Eslatma"><b>{{sarlavha}}</b>{{#if matn}}<div class="muted">{{matn}}</div>{{/if}}</td>
+      <td data-l="Daraja">{{belgi}} {{turiLabel}}</td>
+      <td data-l="Holat"><span class="badge {{#if kutmoqda}}b-kutilmoqda{{else}}b-on{{/if}}">{{#if kutmoqda}}Kutilmoqda{{else}}Yuborilgan{{/if}}</span></td>
+      <td>{{#if kutmoqda}}<form method="post" action="/eslatmalarim/{{id}}/bekor">{{> csrf}}<button class="btn-sm" type="submit">O'chirish</button></form>{{/if}}</td>
+    </tr>{{else}}<tr><td colspan="5" class="empty">{{#if kun}}Bu kunga eslatma yo'q. Yuqoridagi formadan qo'shing.{{else}}Hozircha eslatmalar yo'q.{{/if}}</td></tr>{{/each}}</tbody>
+  </table></div>
+</section>
+
+<section class="card flush">
+  <div class="card mb0"><h2 class="mb0">Menga kelgan eslatma va xabarlar</h2></div>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Qachon</th><th>Xabar</th><th>Kimdan</th><th>Daraja</th><th></th></tr></thead>
+    <tbody>{{#each qabul}}<tr>
+      <td data-l="Qachon" class="nowrap">{{qachon}}</td>
+      <td data-l="Xabar"><b>{{sarlavha}}</b>{{#if matn}}<div class="muted">{{matn}}</div>{{/if}}</td>
+      <td data-l="Kimdan">{{#if shaxsiy}}O'zim{{else}}{{qisqaFio this}}{{/if}}</td>
+      <td data-l="Daraja">{{belgi}} {{turiLabel}}</td>
+      <td>{{#if kerak}}<form method="post" action="/eslatmalarim/{{id}}/tasdiq">{{> csrf}}<button class="btn-sm" type="submit">Tushundim</button></form>
+        {{else}}{{#if tasdiqlangan}}<small>✔ Tasdiqlangan</small>{{/if}}{{/if}}</td>
+    </tr>{{else}}<tr><td colspan="5" class="empty">Hozircha kelgan eslatmalar yo'q.</td></tr>{{/each}}</tbody>
+  </table></div>
+</section>

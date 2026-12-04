@@ -1,0 +1,29 @@
+<div class="head">
+  <div><h1>{{e.belgi}} {{e.sarlavha}}</h1><span class="badge b-role">{{e.turiLabel}}</span></div>
+  <div class="actions"><a class="btn" href="/admin/xabarlar">← Ro'yxat</a>
+    {{#if e.kutmoqda}}<form method="post" action="/admin/xabarlar/{{e.id}}/bekor">{{> csrf}}<button class="btn btn-red" type="submit">Bekor qilish</button></form>{{/if}}</div>
+</div>
+<section class="card">
+  <dl class="kv">
+    <dt>Kimga</dt><dd>{{kimga}}</dd>
+    <dt>Vaqt</dt><dd>{{e.qachon}}</dd>
+    <dt>Holat</dt><dd>{{e.holat}}{{#if e.xato}} — <small>{{e.xato}}</small>{{/if}}</dd>
+    <dt>Yetkazildi</dt><dd>{{e.qabul_soni}} ta{{#if tasdiqKerak}}, tasdiqlagan: {{tasdiqlagan}}{{/if}}</dd>
+    <dt>Yuborgan</dt><dd>{{qisqaFio e}}</dd>
+  </dl>
+  {{#if e.matn}}<p>{{e.matn}}</p>{{/if}}
+</section>
+{{#if qabul.length}}
+<section class="card flush">
+  <div class="card mb0"><h2 class="mb0">Qabul qiluvchilar</h2></div>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Foydalanuvchi</th><th>Rol</th><th>Yetkazildi</th>{{#if tasdiqKerak}}<th>Tasdiqladi</th><th>Takror</th>{{/if}}</tr></thead>
+    <tbody>{{#each qabul}}<tr>
+      <td data-l="Foydalanuvchi">{{fio this}} <small>({{login}})</small></td>
+      <td data-l="Rol">{{rol role}}</td>
+      <td data-l="Yetkazildi" class="nowrap">{{yuborilganQachon}}</td>
+      {{#if ../tasdiqKerak}}<td data-l="Tasdiqladi">{{#if tasdiqQachon}}✔ {{tasdiqQachon}}{{else}}<span class="muted">kutilmoqda</span>{{/if}}</td><td data-l="Takror">{{takror}}</td>{{/if}}
+    </tr>{{/each}}</tbody>
+  </table></div>
+</section>
+{{/if}}

@@ -1,0 +1,26 @@
+<div class="head">
+  <div><h1>Bildirishnomalar</h1><span class="muted">Navbat, holat o'zgarishi va eslatmalar</span></div>
+  <div class="actions">
+    <a class="btn btn-sm" href="{{#if faqatOqilmagan}}/bildirishnomalar{{else}}/bildirishnomalar?filtr=oqilmagan{{/if}}">{{#if faqatOqilmagan}}Hammasi{{else}}Faqat o'qilmaganlar{{/if}}</a>
+    <form method="post" action="/bildirishnomalar/oqildi">{{> csrf}}<button class="btn btn-sm" type="submit">Barchasini o'qilgan deb belgilash</button></form>
+  </div>
+</div>
+<div class="notif-list">
+{{#each items}}
+  <div class="card notif {{#unless oqilgan}}unread{{/unless}}">
+    <div class="spread"><b>{{#if sarlavha}}{{sarlavha}}{{else}}Xabar{{/if}}</b><small class="nowrap">{{qachon}}</small></div>
+    <p>{{matn}}</p>
+    <div class="notif-foot">
+      {{#if oqilgan}}<small>O'qilgan</small>{{else}}<span class="badge b-kutilmoqda">Yangi</span>{{/if}}
+      {{#if havola}}<a href="{{havola}}">Ochish</a>{{/if}}
+      {{#if eslatma_id}}{{#unless tasdiqlangan}}{{#unless (eq turi 'eslatma_oddiy')}}<form method="post" action="/eslatmalarim/{{eslatma_id}}/tasdiq">{{> csrf}}<button class="btn-sm" type="submit">Tushundim</button></form>{{/unless}}{{/unless}}{{/if}}
+      {{#unless oqilgan}}
+        <form method="post" action="/bildirishnomalar/{{id}}/oqildi">{{> csrf}}<button class="btn-sm" type="submit">O'qildi</button></form>
+      {{/unless}}
+    </div>
+  </div>
+{{else}}
+  <div class="card empty">{{#if faqatOqilmagan}}O'qilmagan bildirishnomalar yo'q.{{else}}Hozircha bildirishnomalar yo'q.{{/if}}</div>
+{{/each}}
+</div>
+<div class="pager">{{#if prev}}<a class="btn btn-sm" href="{{qs '/bildirishnomalar' filtr=filtr page=prev}}">← Oldingi</a>{{/if}}{{#if next}}<a class="btn btn-sm" href="{{qs '/bildirishnomalar' filtr=filtr page=next}}">Keyingi →</a>{{/if}}</div>

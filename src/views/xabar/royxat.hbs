@@ -1,0 +1,17 @@
+<div class="head">
+  <div><h1>Xabar yuborish</h1><span class="muted">Tyutor, dekanat, rektorat, talabalar va boshqalarga alohida-alohida eslatma/xabar yuboring</span></div>
+  <div class="actions"><a class="btn btn-primary" href="/admin/xabarlar/yangi">+ Yangi xabar</a></div>
+</div>
+<div class="card flush"><div class="table-wrap"><table class="stack">
+  <thead><tr><th>Vaqt</th><th>Xabar</th><th>Kimga</th><th>Daraja</th><th>Holat</th><th>Yetkazildi</th><th>Tasdiqladi</th></tr></thead>
+  <tbody>{{#each items}}<tr>
+    <td data-l="Vaqt" class="nowrap">{{qachon}}</td>
+    <td data-l="Xabar"><a href="/admin/xabarlar/{{id}}"><b>{{sarlavha}}</b></a></td>
+    <td data-l="Kimga">{{kimga}}</td>
+    <td data-l="Daraja">{{belgi}} {{turiLabel}}</td>
+    <td data-l="Holat"><span class="badge {{#if (eq holat 'yuborildi')}}b-on{{else}}{{#if (eq holat 'xato')}}b-rad_etildi{{else}}{{#if (eq holat 'bekor')}}b-off{{else}}b-kutilmoqda{{/if}}{{/if}}{{/if}}">{{this.holat}}</span>{{#if xato}}<div><small>{{xato}}</small></div>{{/if}}</td>
+    <td data-l="Yetkazildi">{{qabul_soni}}</td>
+    <td data-l="Tasdiqladi">{{#if (eq turiLabel 'Oddiy')}}—{{else}}{{tasdiqlagan}}/{{qabul_soni}}{{/if}}</td>
+  </tr>{{else}}<tr><td colspan="7" class="empty">Hali xabar yuborilmagan</td></tr>{{/each}}</tbody>
+</table></div></div>
+<div class="pager">{{#if prev}}<a class="btn btn-sm" href="{{qs '/admin/xabarlar' page=prev}}">← Oldingi</a>{{/if}}{{#if next}}<a class="btn btn-sm" href="{{qs '/admin/xabarlar' page=next}}">Keyingi →</a>{{/if}}</div>

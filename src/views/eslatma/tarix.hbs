@@ -1,0 +1,38 @@
+<div class="head">
+  <div><h1>Eslatmalar tarixi</h1><span class="muted">Rejalashtirilgan va yuborilgan eslatmalar, xatolar</span></div>
+  <div class="actions"><a class="btn" href="/admin/sozlamalar">Sozlamalar</a></div>
+</div>
+<div class="crumbs">
+  <a href="/admin/eslatmalar" class="{{#unless f.holat}}b-role{{/unless}}">Hammasi</a>
+  <a href="/admin/eslatmalar?holat=kutmoqda" class="{{#if (eq f.holat 'kutmoqda')}}b-role{{/if}}">Kutmoqda: {{jami.kutmoqda}}</a>
+  <a href="/admin/eslatmalar?holat=yuborildi" class="{{#if (eq f.holat 'yuborildi')}}b-role{{/if}}">Yuborildi: {{jami.yuborildi}}</a>
+  <a href="/admin/eslatmalar?holat=bekor" class="{{#if (eq f.holat 'bekor')}}b-role{{/if}}">Bekor: {{jami.bekor}}</a>
+  <a href="/admin/eslatmalar?holat=xato" class="{{#if (eq f.holat 'xato')}}b-role{{/if}}">Xato: {{jami.xato}}</a>
+</div>
+<form class="card filters" method="get">
+  <div class="field"><label for="turi">Turi</label><select id="turi" name="turi">
+    <option value="">Hammasi</option>
+    <option value="navbat_oldin" {{sel 'navbat_oldin' f.turi}}>Navbatdan oldin</option>
+    <option value="navbat_kutish" {{sel 'navbat_kutish' f.turi}}>Ko'rib chiqilmagan navbat</option></select></div>
+  <div class="field"><label for="holat">Holat</label><select id="holat" name="holat">
+    <option value="">Hammasi</option>
+    <option value="kutmoqda" {{sel 'kutmoqda' f.holat}}>Kutmoqda</option>
+    <option value="yuborildi" {{sel 'yuborildi' f.holat}}>Yuborildi</option>
+    <option value="bekor" {{sel 'bekor' f.holat}}>Bekor</option>
+    <option value="xato" {{sel 'xato' f.holat}}>Xato</option></select></div>
+  <div><button type="submit">Filtr</button></div>
+</form>
+<div class="card flush"><div class="table-wrap"><table class="stack">
+  <thead><tr><th>Rejalangan</th><th>Turi</th><th>Kimga</th><th>Navbat</th><th>Holat</th><th>Yuborilgan</th><th>Urinish</th><th>Izoh / xato</th></tr></thead>
+  <tbody>{{#each items}}<tr>
+    <td data-l="Rejalangan" class="nowrap">{{rejalangan}}</td>
+    <td data-l="Turi">{{#if (eq turi 'navbat_oldin')}}{{#if oldin_daq}}{{add 0 oldin_daq}} daq. oldin{{/if}}{{else}}Ko'rib chiqilmagan{{/if}}</td>
+    <td data-l="Kimga">{{familiya}} {{ism}} <small>({{login}})</small></td>
+    <td data-l="Navbat">{{#if navbat_raqami}}<a href="/navbat/{{bogliq_id}}">№{{navbat_raqami}} · {{navbatSana}}</a>{{else}}—{{/if}}</td>
+    <td data-l="Holat"><span class="badge {{#if (eq holat 'yuborildi')}}b-tasdiqlandi{{else}}{{#if (eq holat 'xato')}}b-rad_etildi{{else}}{{#if (eq holat 'bekor')}}b-bekor_qilindi{{else}}b-kutilmoqda{{/if}}{{/if}}{{/if}}">{{this.holat}}</span></td>
+    <td data-l="Yuborilgan" class="nowrap">{{#if yuborilganVaqt}}{{yuborilganVaqt}}{{else}}—{{/if}}</td>
+    <td data-l="Urinish">{{urinishlar}}</td>
+    <td data-l="Izoh"><small>{{xato}}</small></td>
+  </tr>{{else}}<tr><td colspan="8" class="empty">Eslatmalar yo'q</td></tr>{{/each}}</tbody>
+</table></div></div>
+<div class="pager">{{#if prev}}<a class="btn btn-sm" href="{{qs '/admin/eslatmalar' holat=f.holat turi=f.turi page=prev}}">← Oldingi</a>{{/if}}{{#if next}}<a class="btn btn-sm" href="{{qs '/admin/eslatmalar' holat=f.holat turi=f.turi page=next}}">Keyingi →</a>{{/if}}</div>

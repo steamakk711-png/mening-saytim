@@ -1,0 +1,36 @@
+<div class="head"><div><h1>Yangi xabar</h1><span class="muted">Kimga yuborishni tanlang — har guruhga alohida xabar yuborish uchun har safar bitta guruhni belgilang</span></div></div>
+<form class="card" method="post" action="/admin/xabarlar">
+  {{> csrf}}
+  <h2>1. Kimga</h2>
+  <div class="checks">
+    {{#each guruhlarRol}}<label class="check"><input type="checkbox" name="rollar" value="{{v}}"> {{label}}</label>{{/each}}
+  </div>
+  <div class="row mt">
+    <div class="field"><label for="fakultet">Talabalar: fakultet</label><select id="fakultet" name="fakultet"><option value="">Hammasi</option>{{#each fakultetlar}}<option value="{{id}}">{{nomi}}</option>{{/each}}</select></div>
+    <div class="field"><label for="guruh">Talabalar: guruh</label><input type="text" id="guruh" name="guruh" list="guruhlar" placeholder="Masalan: AT-22-02"><datalist id="guruhlar">{{#each guruhlar}}<option value="{{nomi}}">{{/each}}</datalist></div>
+    <div class="field"><label for="kurs">Talabalar: kurs</label><select id="kurs" name="kurs"><option value="">Hammasi</option>{{#each (range 1 6)}}<option value="{{this}}">{{this}}-kurs</option>{{/each}}</select></div>
+  </div>
+  <div class="field"><label for="logins">Alohida foydalanuvchilar (login, vergul bilan)</label><input type="text" id="logins" name="logins" maxlength="500" placeholder="talaba1, tyutor_at"></div>
+  <div class="hint">Rektorat — turi «Rektorat» bo'lgan bo'limga biriktirilgan xodimlar (Bo'limlar sahifasida yaratiladi).</div>
+
+  <h2 class="mt">2. Xabar</h2>
+  <div class="field"><label for="sarlavha">Sarlavha</label><input type="text" id="sarlavha" name="sarlavha" maxlength="200" required value="{{f.sarlavha}}"></div>
+  <div class="field"><label for="matn">Matn</label><textarea id="matn" name="matn" rows="4" maxlength="2000">{{f.matn}}</textarea></div>
+  <fieldset class="levels">
+    <legend>Daraja</legend>
+    {{#each turlar}}
+      <label class="level"><input type="radio" name="turi" value="{{v}}" {{#if (eq v 'oddiy')}}checked{{/if}}>
+        <span><b>{{belgi}} {{label}}</b>
+          <small>{{#if (eq v 'oddiy')}}Bir marta yuboriladi.{{/if}}{{#if (eq v 'zarur')}}O'qilmasa 30 daqiqadan keyin bir marta takrorlanadi.{{/if}}{{#if (eq v 'majburiy')}}«Tushundim» bosilguncha har 15 daqiqada takrorlanadi, saytda banner chiqadi; kim tasdiqlagani ko'rinadi.{{/if}}</small></span></label>
+    {{/each}}
+  </fieldset>
+
+  <h2 class="mt">3. Qachon</h2>
+  <label class="check"><input type="radio" name="yuborish" value="hozir" checked> Hozir yuborish</label>
+  <label class="check"><input type="radio" name="yuborish" value="vaqt"> Vaqtni belgilash</label>
+  <div class="row">
+    <div class="field"><label for="sana">Kun</label><input type="date" id="sana" name="sana" min="{{bugun}}"></div>
+    <div class="field"><label for="soat">Soat</label><input type="time" id="soat" name="soat"></div>
+  </div>
+  <button class="btn-primary" type="submit">Yuborish</button>
+</form>
