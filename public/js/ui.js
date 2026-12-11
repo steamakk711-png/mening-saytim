@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
   function saved() { try { return localStorage.getItem('theme'); } catch { return null; } }
-  root.dataset.theme = saved() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = saved() || 'dark';
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -15,7 +15,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Silliq yuklanish chizig'i (sahifa almashishi va HTMX so'rovlarida)
+    // 1. Silliq yuklanish chizig'i
     var bar = el('div', 'nav-progress');
     bar.setAttribute('aria-hidden', 'true');
     document.body.append(bar);
@@ -25,7 +25,7 @@
     document.body.addEventListener('htmx:beforeRequest', startBar);
     document.body.addEventListener('htmx:afterRequest', stopBar);
 
-    // 2. Havolalarni oldindan yuklash (prefetch) — bosganda tez ochilishi uchun
+    // 2. Havolalarni oldindan yuklash (prefetch)
     var prefetched = Object.create(null);
     function prefetch(url) {
       if (!url || prefetched[url]) return;
@@ -61,12 +61,12 @@
       try { localStorage.setItem('theme', root.dataset.theme); } catch { /* ignore */ }
       label();
     };
-    var who = document.querySelector('.who');
-    if (who) who.prepend(tb); else { tb.classList.add('float'); document.body.append(tb); }
+    var whoRow = document.querySelector('.who-row');
+    if (whoRow) whoRow.prepend(tb); else { tb.classList.add('float'); document.body.append(tb); }
 
-    // 4. Tezkor qidiruv: Ctrl+K (strelka tugmalari bilan ham)
+    // 4. Tezkor qidiruv: Ctrl+K
     var links = Array.from(document.querySelectorAll('.nav a'));
-    if (links.length && window.HTMLDialogElement && who) {
+    if (links.length && window.HTMLDialogElement) {
       var dlg = el('dialog', 'palette'), q = el('input'), list = el('div', 'palette-list');
       q.type = 'search'; q.placeholder = 'Bo‘lim qidirish…'; q.setAttribute('aria-label', 'Bo‘lim qidirish');
       var selIdx = 0;
@@ -97,7 +97,8 @@
       };
       dlg.onclick = function (e) { if (e.target === dlg) dlg.close(); };
       dlg.append(q, list); document.body.append(dlg);
-      var sb = el('button', 'ui-btn', '⌕ Qidirish'); sb.onclick = open; who.prepend(sb);
+      var openBtn = document.getElementById('open-palette');
+      if (openBtn) openBtn.onclick = open;
       document.addEventListener('keydown', function (e) {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
       });

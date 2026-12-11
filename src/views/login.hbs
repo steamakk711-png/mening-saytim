@@ -1,25 +1,36 @@
 <div class="auth">
   <aside class="auth-side">
-    <div class="auth-pill"><span class="brand-mark" aria-hidden="true">TIU</span>Toshkent Xalqaro Universiteti</div>
-    <h2>Navbatda turmang, vaqtni band qiling</h2>
-    <p>Toshkent Xalqaro Universiteti (TIU) dekanat, kafedra va bo'limlar qabuliga onlayn yoziling.</p>
-    <div class="stub" aria-hidden="true"><small>TIU · Elektron navbat</small><b>№7</b><span>10:30</span></div>
+    <div class="auth-logo-wrap">
+      <img src="/images/tiu-logo.png" alt="Tashkent International University" class="tiu-logo">
+    </div>
+    <h1>Navbatda turmang,<br><span class="grad-text">vaqtni band qiling</span></h1>
+    <p class="auth-desc">Tashkent International University (TIU) dekanat, kafedra va boshqa bo'limlar uchun onlayn navbat tizimi.</p>
+    <div class="auth-feats" aria-hidden="true">
+      <div class="feat-pill"><svg class="ic"><use href="/icons.svg#cal"/></svg><span>Onlayn navbat</span></div>
+      <div class="feat-pill"><svg class="ic"><use href="/icons.svg#today"/></svg><span>Tez va qulay</span></div>
+      <div class="feat-pill"><svg class="ic"><use href="/icons.svg#org"/></svg><span>Ishonchli xizmat</span></div>
+    </div>
+    <div class="stub" aria-hidden="true"><small>Sizning navbat raqamingiz</small><b>№7</b><span>10:30</span></div>
   </aside>
-  <form class="card" method="post" action="/login" data-once>
-    <div class="brand"><span class="brand-mark" aria-hidden="true">TIU</span><span class="brand-text"><b>Toshkent Xalqaro Universiteti</b><small>TIU · Elektron qabul tizimi</small></span></div>
-    <h1 class="center auth-title">Tizimga kirish</h1>
-    <p class="muted center">Talaba, xodim va rahbariyat kabineti</p>
-    {{#if error}}<div class="alert err" role="alert">{{error}}</div>{{/if}}
-    <input type="hidden" name="_csrf" value="{{csrfToken}}">
-    <div class="field">
-      <label for="login">Login</label>
-      <input type="text" id="login" name="login" value="{{login}}" autocomplete="username" autocapitalize="none" required autofocus>
-    </div>
-    <div class="field">
-      <label for="parol">Parol</label>
-      <input type="password" id="parol" name="parol" autocomplete="current-password" required>
-    </div>
-    <button class="btn-primary btn-block btn-lg" type="submit">Kirish</button>
-    <p class="muted center auth-foot">Parolni unutdingizmi? Dekanatga murojaat qiling — vaqtinchalik parol beriladi.</p>
-  </form>
+  <div class="auth-main">
+    <form class="card auth-card" method="post" action="/login" data-once>
+      <div class="auth-card-logo">
+        <img src="/images/tiu-logo.png" alt="Tashkent International University" class="tiu-logo">
+      </div>
+      <h2 class="center auth-title">Tizimga kirish</h2>
+      <p class="muted center auth-sub">Talaba, xodim va rahbariyat kabineti</p>
+      {{#if error}}<div class="alert err" role="alert">{{error}}</div>{{/if}}
+      <input type="hidden" name="_csrf" value="{{csrfToken}}">
+      <div class="field">
+        <label for="login">Login</label>
+        <input type="text" id="login" name="login" value="{{login}}" placeholder="Loginni kiriting" autocomplete="username" autocapitalize="none" required autofocus>
+      </div>
+      <div class="field">
+        <label for="parol">Parol</label>
+        <input type="password" id="parol" name="parol" placeholder="Parolni kiriting" autocomplete="current-password" required>
+      </div>
+      <button class="btn-primary btn-block btn-lg auth-submit" type="submit">Kirish →</button>
+      <p class="muted center auth-foot">Parolni unutdingizmi? Dekanatga murojaat qiling.</p>
+    </form>
+  </div>
 </div>

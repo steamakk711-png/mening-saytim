@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="uz">
+<html lang="uz" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
-  <title>{{#if title}}{{title}} — {{/if}}Toshkent Xalqaro Universiteti (TIU)</title>
-  <link rel="stylesheet" href="/css/app.css?v=4">
-  <script src="/js/ui.js?v=4"></script>
+  <title>{{#if title}}{{title}} — {{/if}}Tashkent International University (TIU)</title>
+  <link rel="stylesheet" href="/css/app.css?v=5">
+  <script src="/js/ui.js?v=5"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body hx-headers='{"X-CSRF-Token":"{{csrfToken}}"}'>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TIU</span><span class="brand-text"><b>TIU</b><small>Toshkent Xalqaro Universiteti</small></span></a>
-    <a class="bell {{#if (eq path '/bildirishnomalar')}}on{{/if}}" href="/bildirishnomalar" title="Bildirishnomalar" aria-label="Bildirishnomalar{{#if unread}}: {{unread}} ta o'qilmagan{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg>{{#if unread}}<span class="bell-n">{{#if (gt unread 99)}}99+{{else}}{{unread}}{{/if}}</span>{{/if}}</a>
+    <a class="brand" href="/" title="Tashkent International University">
+      <img src="/images/tiu-logo.png" alt="TIU" class="tiu-logo-side">
+    </a>
+    <a class="bell mobile-bell {{#if (eq path '/bildirishnomalar')}}on{{/if}}" href="/bildirishnomalar" title="Bildirishnomalar" aria-label="Bildirishnomalar{{#if unread}}: {{unread}} ta o'qilmagan{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg>{{#if unread}}<span class="bell-n">{{#if (gt unread 99)}}99+{{else}}{{unread}}{{/if}}</span>{{/if}}</a>
     <button type="button" class="menu-btn" aria-label="Menyu"><svg class="ic" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
     <nav class="nav" aria-label="Asosiy menyu">
       {{#if nav.student}}
@@ -42,8 +44,13 @@
       {{/if}}
     </nav>
     <div class="who">
-      <a class="me" href="/profil" title="Profil">{{me.familiya}} {{me.ism}}</a>
-      <form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button class="btn-sm" type="submit">Chiqish</button></form>
+      <div class="who-row">
+        <form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button class="btn-sm" type="submit">← Chiqish</button></form>
+      </div>
+      <a class="me-card" href="/profil" title="Profil">
+        <span class="me-av">{{#if me.ism}}{{me.ism.[0]}}{{else}}T{{/if}}</span>
+        <span class="me-info"><b>{{me.familiya}} {{me.ism}}</b><small>{{me.role}}</small></span>
+      </a>
     </div>
   </div>
 </header>
@@ -54,6 +61,17 @@
 </div>
 {{/if}}
 <main>
+  <div class="topbar">
+    <div class="topbar-title">{{#if title}}{{title}}{{else}}TIU · Elektron qabul{{/if}}</div>
+    <div class="topbar-actions">
+      <button type="button" class="search-pill" id="open-palette"><span>⌕ Qidirish…</span><kbd>Ctrl + K</kbd></button>
+      <a class="bell {{#if (eq path '/bildirishnomalar')}}on{{/if}}" href="/bildirishnomalar" title="Bildirishnomalar" aria-label="Bildirishnomalar{{#if unread}}: {{unread}} ta o'qilmagan{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg>{{#if unread}}<span class="bell-n">{{#if (gt unread 99)}}99+{{else}}{{unread}}{{/if}}</span>{{/if}}</a>
+      <a class="user-pill" href="/profil" title="Profil">
+        <span class="me-av">{{#if me.ism}}{{me.ism.[0]}}{{else}}T{{/if}}</span>
+        <span>{{me.familiya}} {{me.ism}}</span>
+      </a>
+    </div>
+  </div>
   {{> flash}}
   {{{body}}}
 </main>
