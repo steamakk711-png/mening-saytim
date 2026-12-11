@@ -2,46 +2,47 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
   <title>{{#if title}}{{title}} — {{/if}}Dekanat navbat</title>
-  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/app.css?v=3">
+  <script src="/js/ui.js?v=3"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body hx-headers='{"X-CSRF-Token":"{{csrfToken}}"}'>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">DN</span>Dekanat navbat</a>
-    <button type="button" class="menu-btn btn-sm" aria-label="Menyu">☰ Menyu</button>
+    <a class="bell {{#if (eq path '/bildirishnomalar')}}on{{/if}}" href="/bildirishnomalar" title="Bildirishnomalar" aria-label="Bildirishnomalar{{#if unread}}: {{unread}} ta o'qilmagan{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg>{{#if unread}}<span class="bell-n">{{#if (gt unread 99)}}99+{{else}}{{unread}}{{/if}}</span>{{/if}}</a>
+    <button type="button" class="menu-btn" aria-label="Menyu"><svg class="ic" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
     <nav class="nav" aria-label="Asosiy menyu">
       {{#if nav.student}}
-        <a href="/talaba" class="{{#if (eq path '/talaba')}}on{{/if}}">Bosh sahifa</a>
-        <a href="/navbat/yangi" class="{{#if (eq path '/navbat/yangi')}}on{{/if}}">Navbatga yozilish</a>
-        <a href="/navbatlarim" class="{{#if (eq path '/navbatlarim')}}on{{/if}}">Mening navbatlarim</a>
+        <a href="/talaba" class="{{#if (eq path '/talaba')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#home"/></svg><span>Bosh sahifa</span></a>
+        <a href="/navbat/yangi" class="{{#if (eq path '/navbat/yangi')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#plus"/></svg><span>Navbatga yozilish</span></a>
+        <a href="/navbatlarim" class="{{#if (eq path '/navbatlarim')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#list"/></svg><span>Mening navbatlarim</span></a>
       {{/if}}
-      {{#if nav.manager}}<a href="/panel" class="{{#if (eq path '/panel')}}on{{/if}}">Panel</a>{{/if}}
-      {{#if nav.staff}}<a href="/xodim/bugun" class="{{#if (eq path '/xodim/bugun')}}on{{/if}}">Bugungi navbat</a>{{/if}}
-      {{#if (or nav.staff nav.admin)}}<a href="/xodim/navbatlar" class="{{#if (eq path '/xodim/navbatlar')}}on{{/if}}">Navbatlar</a>{{/if}}
-      {{#if nav.tyutor}}<a href="/tyutor" class="{{#if (eq path '/tyutor')}}on{{/if}}">Guruhlarim</a>{{/if}}
-      {{#if (or nav.staff nav.admin)}}<a href="/qabul" class="{{#if (eq path '/qabul')}}on{{/if}}">Qabul vaqtlari</a>{{/if}}
-      <a href="/jadval" class="{{#if (eq path '/jadval')}}on{{/if}}">Jadval</a>
-      <a href="/eslatmalarim" class="{{#if (eq path '/eslatmalarim')}}on{{/if}}">⏰ Eslatmalarim</a>
-      {{#if nav.sender}}<a href="/xabarlar" class="{{#if (or (eq path '/xabarlar') (eq path '/xabarlar/yangi'))}}on{{/if}}">✉️ Xabar yuborish</a>{{/if}}
-      <a href="/bolimlar" class="{{#if (eq path '/bolimlar')}}on{{/if}}">Bo'limlar</a>
+      {{#if nav.manager}}<a href="/panel" class="{{#if (eq path '/panel')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#grid"/></svg><span>Panel</span></a>{{/if}}
+      {{#if nav.staff}}<a href="/xodim/bugun" class="{{#if (eq path '/xodim/bugun')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#today"/></svg><span>Bugungi navbat</span></a>{{/if}}
+      {{#if (or nav.staff nav.admin)}}<a href="/xodim/navbatlar" class="{{#if (eq path '/xodim/navbatlar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#list"/></svg><span>Navbatlar</span></a>{{/if}}
+      {{#if nav.tyutor}}<a href="/tyutor" class="{{#if (eq path '/tyutor')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg><span>Guruhlarim</span></a>{{/if}}
+      {{#if (or nav.staff nav.admin)}}<a href="/qabul" class="{{#if (eq path '/qabul')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#today"/></svg><span>Qabul vaqtlari</span></a>{{/if}}
+      <a href="/jadval" class="{{#if (eq path '/jadval')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#cal"/></svg><span>Jadval</span></a>
+      <a href="/eslatmalarim" class="{{#if (eq path '/eslatmalarim')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg><span>Eslatmalarim</span></a>
+      {{#if nav.sender}}<a href="/xabarlar" class="{{#if (or (eq path '/xabarlar') (eq path '/xabarlar/yangi'))}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#send"/></svg><span>Xabar yuborish</span></a>{{/if}}
+      <a href="/bolimlar" class="{{#if (eq path '/bolimlar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#org"/></svg><span>Bo'limlar</span></a>
       {{#if nav.manager}}
-        <a href="/admin/users" class="{{#if (eq path '/admin/users')}}on{{/if}}">Foydalanuvchilar</a>
-        <a href="/admin/guruhlar" class="{{#if (eq path '/admin/guruhlar')}}on{{/if}}">Guruhlar</a>
-        <a href="/admin/murojaat-turlari" class="{{#if (eq path '/admin/murojaat-turlari')}}on{{/if}}">Murojaat turlari</a>
+        <a href="/admin/users" class="{{#if (eq path '/admin/users')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg><span>Foydalanuvchilar</span></a>
+        <a href="/admin/guruhlar" class="{{#if (eq path '/admin/guruhlar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg><span>Guruhlar</span></a>
+        <a href="/admin/murojaat-turlari" class="{{#if (eq path '/admin/murojaat-turlari')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#list"/></svg><span>Murojaat turlari</span></a>
       {{/if}}
       {{#if nav.admin}}
-        <a href="/admin/sozlamalar" class="{{#if (eq path '/admin/sozlamalar')}}on{{/if}}">Sozlamalar</a>
-        <a href="/admin/eslatmalar" class="{{#if (eq path '/admin/eslatmalar')}}on{{/if}}">Eslatmalar tarixi</a>
-        <a href="/admin/audit" class="{{#if (eq path '/admin/audit')}}on{{/if}}">Audit</a>
+        <a href="/admin/sozlamalar" class="{{#if (eq path '/admin/sozlamalar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#gear"/></svg><span>Sozlamalar</span></a>
+        <a href="/admin/eslatmalar" class="{{#if (eq path '/admin/eslatmalar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg><span>Eslatmalar tarixi</span></a>
+        <a href="/admin/audit" class="{{#if (eq path '/admin/audit')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#list"/></svg><span>Audit</span></a>
       {{/if}}
     </nav>
     <div class="who">
-      <a class="bell {{#if (eq path '/bildirishnomalar')}}on{{/if}}" href="/bildirishnomalar" title="Bildirishnomalar" aria-label="Bildirishnomalar{{#if unread}}: {{unread}} ta o'qilmagan{{/if}}">🔔{{#if unread}}<span class="bell-n">{{#if (gt unread 99)}}99+{{else}}{{unread}}{{/if}}</span>{{/if}}</a>
-      <a href="/profil" title="Profil">{{me.familiya}} {{me.ism}}</a>
+      <a class="me" href="/profil" title="Profil">{{me.familiya}} {{me.ism}}</a>
       <form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button class="btn-sm" type="submit">Chiqish</button></form>
     </div>
   </div>
@@ -56,6 +57,14 @@
   {{> flash}}
   {{{body}}}
 </main>
+<div class="backdrop menu-btn" aria-hidden="true"></div>
+<nav class="tabbar" aria-label="Tezkor menyu">
+{{#if nav.student}}<a href="/talaba" class="{{#if (eq path '/talaba')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#home"/></svg><span>Asosiy</span></a><a href="/navbat/yangi" class="{{#if (eq path '/navbat/yangi')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#plus"/></svg><span>Yozilish</span></a><a href="/navbatlarim" class="{{#if (eq path '/navbatlarim')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#list"/></svg><span>Navbatlar</span></a>{{/if}}
+{{#if nav.staff}}<a href="/xodim/bugun" class="{{#if (eq path '/xodim/bugun')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#today"/></svg><span>Bugun</span></a><a href="/xodim/navbatlar" class="{{#if (eq path '/xodim/navbatlar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#list"/></svg><span>Navbatlar</span></a><a href="/qabul" class="{{#if (eq path '/qabul')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#cal"/></svg><span>Qabul</span></a>{{/if}}
+{{#if nav.admin}}<a href="/panel" class="{{#if (eq path '/panel')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#grid"/></svg><span>Panel</span></a><a href="/xodim/navbatlar" class="{{#if (eq path '/xodim/navbatlar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#list"/></svg><span>Navbatlar</span></a><a href="/admin/users" class="{{#if (eq path '/admin/users')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg><span>Odamlar</span></a>{{/if}}
+<a href="/eslatmalarim" class="{{#if (eq path '/eslatmalarim')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg><span>Eslatma</span></a>
+<button type="button" class="menu-btn"><svg class="ic" aria-hidden="true"><use href="/icons.svg#menu"/></svg><span>Menyu</span></button>
+</nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/js/htmx.min.js"></script>
 <script src="/js/app.js"></script>
