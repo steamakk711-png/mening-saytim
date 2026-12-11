@@ -1,13 +1,14 @@
 <div class="auth">
   <aside class="auth-side">
+    <div class="auth-pill"><span class="brand-mark" aria-hidden="true">TIU</span>Toshkent Xalqaro Universiteti</div>
     <h2>Navbatda turmang, vaqtni band qiling</h2>
-    <p>Dekanat, kafedra va bo'limlar qabuliga onlayn yoziling.</p>
-    <div class="stub" aria-hidden="true"><small>Sizning navbatingiz</small><b>№7</b><span>10:30</span></div>
+    <p>Toshkent Xalqaro Universiteti (TIU) dekanat, kafedra va bo'limlar qabuliga onlayn yoziling.</p>
+    <div class="stub" aria-hidden="true"><small>TIU · Elektron navbat</small><b>№7</b><span>10:30</span></div>
   </aside>
   <form class="card" method="post" action="/login" data-once>
-    <div class="brand"><span class="brand-mark" aria-hidden="true">DN</span>Dekanat navbat</div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">TIU</span><span class="brand-text"><b>Toshkent Xalqaro Universiteti</b><small>TIU · Elektron qabul tizimi</small></span></div>
     <h1 class="center auth-title">Tizimga kirish</h1>
-    <p class="muted center">Elektron qabul va navbat tizimi</p>
+    <p class="muted center">Talaba, xodim va rahbariyat kabineti</p>
     {{#if error}}<div class="alert err" role="alert">{{error}}</div>{{/if}}
     <input type="hidden" name="_csrf" value="{{csrfToken}}">
     <div class="field">

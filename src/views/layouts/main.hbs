@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
-  <title>{{#if title}}{{title}} — {{/if}}Dekanat navbat</title>
-  <link rel="stylesheet" href="/css/app.css?v=3">
-  <script src="/js/ui.js?v=3"></script>
+  <title>{{#if title}}{{title}} — {{/if}}Toshkent Xalqaro Universiteti (TIU)</title>
+  <link rel="stylesheet" href="/css/app.css?v=4">
+  <script src="/js/ui.js?v=4"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body hx-headers='{"X-CSRF-Token":"{{csrfToken}}"}'>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">DN</span>Dekanat navbat</a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TIU</span><span class="brand-text"><b>TIU</b><small>Toshkent Xalqaro Universiteti</small></span></a>
     <a class="bell {{#if (eq path '/bildirishnomalar')}}on{{/if}}" href="/bildirishnomalar" title="Bildirishnomalar" aria-label="Bildirishnomalar{{#if unread}}: {{unread}} ta o'qilmagan{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg>{{#if unread}}<span class="bell-n">{{#if (gt unread 99)}}99+{{else}}{{unread}}{{/if}}</span>{{/if}}</a>
     <button type="button" class="menu-btn" aria-label="Menyu"><svg class="ic" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
     <nav class="nav" aria-label="Asosiy menyu">
