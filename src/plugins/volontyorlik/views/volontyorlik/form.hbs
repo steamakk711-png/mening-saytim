@@ -1,0 +1,18 @@
+<section class="head"><div><h1>Yangi volontyorlik tadbiri</h1><p class="muted">Tadbir ma’lumotlarini to‘ldiring.</p></div><a href="/admin/volontyorlik">← Orqaga</a></section>
+<form class="card" method="post" action="{{#if edit}}/admin/volontyorlik/{{tadbir.id}}{{else}}/admin/volontyorlik{{/if}}">
+  {{> csrf}}
+  <div class="field"><label for="nomi">Tadbir nomi</label><input id="nomi" name="nomi" required maxlength="180" value="{{tadbir.nomi}}"></div>
+  <div class="field"><label for="tavsif">Tavsif</label><textarea id="tavsif" name="tavsif" rows="4" maxlength="5000">{{tadbir.tavsif}}</textarea></div>
+  <div class="grid two">
+    <div class="field"><label for="turi">Tadbir turi</label><select id="turi" name="turi">{{#each turlar}}<option value="{{this}}" {{sel this ../tadbir.turi}}>{{this}}</option>{{/each}}</select></div>
+    <div class="field"><label for="fakultet_id">Auditoriya</label><select id="fakultet_id" name="fakultet_id"><option value="">Barcha fakultetlar</option>{{#each fakultetlar}}<option value="{{id}}" {{sel id ../tadbir.fakultet_id}}>{{nomi}}</option>{{/each}}</select><small class="muted">Dekanat tadbiri faqat o‘z fakultetiga biriktiriladi.</small></div>
+    <div class="field"><label for="sana">Tadbir sanasi</label><input id="sana" type="date" name="sana" required min="{{tadbir.sana}}" value="{{tadbir.sana}}"></div>
+    <div class="field"><label for="manzil">Manzil</label><input id="manzil" name="manzil" required maxlength="240" value="{{tadbir.manzil}}"></div>
+    <div class="field"><label for="boshlanish">Boshlanish vaqti</label><input id="boshlanish" type="time" name="boshlanish" required value="{{#if tadbir.boshlanish}}{{tadbir.boshlanish}}{{else}}09:00{{/if}}"></div>
+    <div class="field"><label for="tugash">Tugash vaqti</label><input id="tugash" type="time" name="tugash" required value="{{#if tadbir.tugash}}{{tadbir.tugash}}{{else}}10:00{{/if}}"></div>
+    <div class="field"><label for="limit_soni">Volontyorlar limiti</label><input id="limit_soni" type="number" name="limit_soni" min="{{#if tadbir.faol_bronlar}}{{tadbir.faol_bronlar}}{{else}}1{{/if}}" max="10000" required value="{{#if tadbir.limit_soni}}{{tadbir.limit_soni}}{{else}}10{{/if}}"></div>
+    <div class="field"><label for="bron_muddati">Bronning oxirgi muddati (Toshkent vaqti)</label><input id="bron_muddati" type="datetime-local" name="bron_muddati" required value="{{tadbir.bron_muddati}}"></div>
+    <div class="field"><label for="status">E’lon holati</label><select id="status" name="status"><option value="draft" {{sel tadbir.status 'draft'}}>Qoralama</option><option value="published" {{sel tadbir.status 'published'}}>E’lon qilish</option></select></div>
+  </div>
+  <div class="row mt"><button class="btn btn-primary" type="submit">{{#if edit}}O‘zgarishlarni saqlash{{else}}Saqlash{{/if}}</button><a class="btn" href="/admin/volontyorlik">Bekor qilish</a></div>
+</form>

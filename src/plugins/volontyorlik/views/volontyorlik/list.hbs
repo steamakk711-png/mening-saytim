@@ -1,0 +1,22 @@
+<section class="head">
+  <div><h1>Volontyorlik tadbirlari</h1><p class="muted">O‘zingiz xohlagan tadbirni tanlang va volontyor sifatida bron qiling.</p></div>
+  {{#if isStudent}}<a class="btn" href="/volontyorlik/bronlarim">Mening bronlarim</a>{{else}}<a class="btn" href="/admin/volontyorlik">Boshqaruv paneli</a>{{/if}}
+</section>
+{{#if tadbirlar.length}}
+  <div class="grid two">
+    {{#each tadbirlar}}
+      <article class="card">
+        <div class="spread"><span class="badge b-on">{{this.turi}}</span><span class="muted">{{sana sana}}</span></div>
+        <h2>{{nomi}}</h2><p>{{tavsif}}</p>
+        <p><strong>Vaqt:</strong> {{boshlanish}}–{{tugash}}</p>
+        <p><strong>Manzil:</strong> {{manzil}}</p>
+        <p><strong>Auditoriya:</strong> {{auditoriya}}</p>
+        <p><strong>Bo‘sh joy:</strong> {{bosh_joy}} / {{limit_soni}}</p>
+        {{#if bron_qilganman}}<span class="badge b-on">Siz bron qilgansiz</span>{{else if (eq bosh_joy 0)}}<span class="badge b-off">Joylar to‘lgan</span>{{/if}}
+        <div class="mt"><a class="btn btn-primary" href="/volontyorlik/{{id}}">Batafsil</a></div>
+      </article>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="card empty">Hozircha ochiq volontyorlik tadbirlari mavjud emas.</div>
+{{/if}}

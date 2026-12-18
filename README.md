@@ -70,14 +70,14 @@ Bazaning tuzilishini tekshirish uchun: `node schema-dump.js` → `schema-dump.tx
 
 ## 4. Render'ga deploy
 
-`render.yaml` (Blueprint) tayyor. Qo'lda sozlasangiz:
+`render.yaml` (Blueprint) mavjud PostgreSQL bazasini qayta yaratmasdan web servisni sozlaydi. Blueprint yaratilganda Render Dashboard so‘ragan `DATABASE_URL` maydoniga mavjud bazaning **Internal Database URL** manzilini kiriting (`DB_SSL=false`). Lokal kompyuterdan External URL ishlatilsa `DB_SSL=true` bo‘ladi. Qo'lda sozlasangiz:
 
 | Sozlama | Qiymat |
 |---|---|
 | Build Command | `npm ci` |
 | Start Command | `npm start` (migratsiyalar start'da avtomatik, idempotent) |
 | Health Check Path | `/healthz` |
-| Region | DB bilan bir xil (Frankfurt) |
+| Region | PostgreSQL bilan bir xil (Oregon; mavjud DB uchun) |
 
 **Rejalashtirilgan ish (BR-07, avto-"kelmadi")** — har 15 daqiqada:
 ```bash

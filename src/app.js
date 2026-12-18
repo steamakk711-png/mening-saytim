@@ -11,9 +11,12 @@ const { pool } = require('./db/pool');
 const helpers = require('./lib/hbs');
 const { loadUser, requireLogin } = require('./middleware/auth');
 const { notFound } = require('./lib/http');
+const { discoverPlugins, mountPluginAssets, mountPluginRoutes, pluginNavigation } = require('./lib/plugins');
+const { extractMultipart } = require('./plugins/excel_import/multipart');
 
 function createApp() {
   const app = express();
+  const plugins = discoverPlugins();
 
   app.set('trust proxy', 1);                       // Render HTTPS proksi ortida (K-05)
   app.disable('x-powered-by');
@@ -26,7 +29,8 @@ function createApp() {
     helpers,
   }));
   app.set('view engine', 'hbs');
-  app.set('views', path.join(__dirname, 'views'));
+  const pluginViews = plugins.filter((plugin) => require('node:fs').existsSync(plugin.viewsDir)).map((plugin) => plugin.viewsDir);
+  app.set('views', [...pluginViews, path.join(__dirname, 'views')]);
 
   // Xavfsizlik sarlavhalari + CSP (K-07): inline skript/stil yo'q
   app.use(helmet({
@@ -44,6 +48,7 @@ function createApp() {
   }));
 
   app.use(express.static(path.join(__dirname, '../public'), { maxAge: env.isProd ? '7d' : 0 }));
+  mountPluginAssets(app, express, plugins, { maxAge: env.isProd ? '7d' : 0 });
 
   // Ochiq marshrutlar (sessiyasiz)
   app.get('/healthz', async (req, res) => {
@@ -70,6 +75,12 @@ function createApp() {
     },
   }));
 
+  // Excel formasi multipart bo‘lgani uchun CSRF middleware'dan oldin faqat shu route uchun xotirada ajratiladi.
+  app.use('/admin/excel-import/preview', (req, res, next) => {
+    if (req.method !== 'POST') return next();
+    return extractMultipart(req, res, next);
+  });
+
   // CSRF (K-04): har POST formada yashirin _csrf yoki htmx sarlavhasi
   const { csrfSynchronisedProtection, generateToken } = csrfSync({
     getTokenFromRequest: (req) => req.body?._csrf || req.headers['x-csrf-token'],
@@ -94,6 +105,7 @@ function createApp() {
   app.use(requireLogin);
   app.use((req, res, next) => {
     const r = req.user.role;
+    res.locals.pluginNav = pluginNavigation(plugins, r, req.path);
     res.locals.nav = {
       admin: r === 'admin',
       manager: r === 'admin' || r === 'dekanat',
@@ -131,6 +143,9 @@ function createApp() {
   app.use(require('./modules/eslatma/routes'));
   app.use(require('./modules/eslatmalarim/routes'));
   app.use(require('./modules/xabarlar/routes'));
+
+  // Qo‘shimcha modullar: plugin manifesti orqali avtomatik marshrutlar.
+  mountPluginRoutes(app, plugins);
 
   app.use((req, res, next) => next(notFound('Sahifa topilmadi')));
 

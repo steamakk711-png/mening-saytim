@@ -1,0 +1,19 @@
+<section class="head"><div><h1>{{title}}</h1><p class="muted">Ma’lumotlarni aniq kiriting. Yutuq dekanat tomonidan ko‘rib chiqiladi.</p></div></section>
+<section class="card">
+<form method="post" action="{{#if edit}}/iqtidorli_talabalar/{{item.id}}/tahrirlash{{else}}/iqtidorli_talabalar{{/if}}" data-once>
+  {{> csrf}}
+  <div class="grid two">
+    <div class="field"><label for="turi">Yo‘nalish</label><select id="turi" name="turi" required>{{#each types}}<option value="{{value}}" {{sel value ../item.turi}}>{{label}}</option>{{/each}}</select>{{> err msg=errors.turi}}</div>
+    <div class="field"><label for="daraja">Daraja</label><select id="daraja" name="daraja" required>{{#each levels}}<option value="{{value}}" {{sel value ../item.daraja}}>{{label}}</option>{{/each}}</select>{{> err msg=errors.daraja}}</div>
+  </div>
+  <div class="field"><label for="nomi">Tadbir yoki yutuq nomi</label><input id="nomi" name="nomi" maxlength="180" minlength="3" required value="{{item.nomi}}" placeholder="Masalan: Respublika fan olimpiadasi">{{> err msg=errors.nomi}}</div>
+  <div class="grid two">
+    <div class="field"><label for="sana">Sana</label><input id="sana" name="sana" type="date" required value="{{item.sana}}">{{> err msg=errors.sana}}</div>
+    <div class="field"><label for="natija">Natija / egallagan o‘rin</label><input id="natija" name="natija" maxlength="120" value="{{item.natija}}" placeholder="1-o‘rin, diplom, ishtirokchi"></div>
+  </div>
+  <div class="field"><label for="tashkilot">Tashkilotchi</label><input id="tashkilot" name="tashkilot" maxlength="180" value="{{item.tashkilot}}" placeholder="Tashkilot yoki muassasa nomi"></div>
+  <div class="field"><label for="tavsif">Qo‘shimcha ma’lumot</label><textarea id="tavsif" name="tavsif" rows="4" maxlength="3000">{{item.tavsif}}</textarea>{{> err msg=errors.tavsif}}</div>
+  <div class="field"><label for="dalil_url">Sertifikat / dalil havolasi (ixtiyoriy)</label><input id="dalil_url" name="dalil_url" type="text" maxlength="500" value="{{item.dalil_url}}" placeholder="https://..."><small class="muted">Hozirgi loyiha bazaviy ZIPida fayl yuklash middleware mavjud emas. Sertifikatning HTTPS havolasini kiriting.</small>{{> err msg=errors.dalil_url}}</div>
+  <div class="row"><button class="btn btn-primary" type="submit">{{#if edit}}Saqlash{{else}}Yuborish{{/if}}</button><a class="btn" href="/iqtidorli_talabalar">Bekor qilish</a></div>
+</form>
+</section>

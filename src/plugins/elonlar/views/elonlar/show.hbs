@@ -1,0 +1,120 @@
+<p><a href="/elonlar" class="muted">← E'lonlar ro'yxatiga qaytish</a></p>
+
+<div class="elon-inline-54d32d80db card">
+  <div class="elon-inline-7f3cbaf643 spread">
+    <div>
+      {{#if (eq elon.kategoriya 'yangilik')}}<span class="elon-inline-d989e5a3e3 badge">Yangilik</span>{{/if}}
+      {{#if (eq elon.kategoriya 'imtihon')}}<span class="elon-inline-af8066b508 badge">Imtihon</span>{{/if}}
+      {{#if (eq elon.kategoriya 'dekanat')}}<span class="elon-inline-721fffeda5 badge">Dekanat xabari</span>{{/if}}
+      {{#if (eq elon.kategoriya 'muhim')}}<span class="elon-inline-b7a3cb3724 badge">Muhim</span>{{/if}}
+
+      {{#if (eq elon.daraja 'shoshilinch')}}<span class="badge b-rad_etildi">Shoshilinch</span>{{/if}}
+      {{#if elon.is_pinned}}<span class="badge b-tasdiqlandi">Qadalgan</span>{{/if}}
+
+      {{#if elon.taymer}}
+        {{#if (eq elon.taymer.daraja 'bugun')}}<span class="badge b-rad_etildi">Bugun!</span>{{/if}}
+        {{#if (eq elon.taymer.daraja 'ertaga')}}<span class="badge b-kutilmoqda">Ertaga</span>{{/if}}
+        {{#if (eq elon.taymer.daraja 'kelgusi')}}<span class="elon-inline-55b9fcea24 badge">{{elon.taymer.kun_matni}}</span>{{/if}}
+        {{#if (eq elon.taymer.daraja 'otgan')}}<span class="badge b-off">O'tgan</span>{{/if}}
+      {{/if}}
+
+      {{#if elon.fakultet_nomi}}<span class="elon-inline-b292982c55 badge">{{elon.fakultet_nomi}}</span>{{/if}}
+      {{#if elon.guruh_nomi}}<span class="elon-inline-b292982c55 badge">{{elon.guruh_nomi}}</span>{{/if}}
+      {{#if elon.kurs}}<span class="elon-inline-b292982c55 badge">{{elon.kurs}}-kurs</span>{{/if}}
+    </div>
+    <div class="elon-inline-eba923c40f">
+      <span id="read-status">
+        {{#if elon.oqilgan}}
+          <span class="badge b-on">✓ O'qilgan</span>
+        {{else}}
+          {{#if nav.student}}
+            <button
+                    hx-post="/elonlar/{{elon.id}}/oqildi"
+                    hx-target="#read-status"
+                    hx-swap="innerHTML" class="btn btn-sm btn-green">
+              Tanishdim (O'qidim)
+            </button>
+          {{/if}}
+        {{/if}}
+      </span>
+      <small class="muted">{{sana elon.created_at}}</small>
+    </div>
+  </div>
+
+  <h1 class="elon-inline-941e1dfb5e">{{elon.sarlavha}}</h1>
+
+  {{#if (eq elon.kategoriya 'imtihon')}}
+    {{#if elon.fan_nomi}}
+      <section class="elon-inline-9723079379 card">
+        <div class="elon-inline-72d6c38e5f spread">
+          <h3 class="elon-inline-366af7412d">📅 Imtihon tafsilotlari</h3>
+          <a href="/elonlar/{{elon.id}}/kalendar.ics" class="btn btn-sm btn-primary">
+            📅 Shaxsiy kalendarga saqlash (.ics)
+          </a>
+        </div>
+        <dl class="kv">
+          <dt>Fan nomi:</dt>
+          <dd><strong>{{elon.fan_nomi}}</strong></dd>
+
+          <dt>Nazorat turi:</dt>
+          <dd>{{elon.nazorat_turi}} nazorati</dd>
+
+          <dt>O'tkazilish sanasi:</dt>
+          <dd>
+            <strong>{{sana elon.imtihon_sanasi}}</strong>
+            {{#if elon.taymer}}
+              <span class="elon-inline-fa191d1162 badge">{{elon.taymer.kun_matni}}</span>
+            {{/if}}
+          </dd>
+
+          <dt>Vaqti:</dt>
+          <dd>{{elon.boshlanish_vaqti}}{{#if elon.tugash_vaqti}} – {{elon.tugash_vaqti}}{{/if}}</dd>
+
+          <dt>Bino va xona:</dt>
+          <dd><strong>{{elon.bino_xona}}</strong></dd>
+
+          {{#if elon.masul_familiya}}
+            <dt>Mas'ul o'qituvchi:</dt>
+            <dd>{{elon.masul_familiya}} {{elon.masul_ism}}</dd>
+          {{/if}}
+        </dl>
+      </section>
+    {{/if}}
+  {{/if}}
+
+  {{#if elon.qisqa_mazmun}}
+    <div class="elon-inline-d9e9857429">
+      {{elon.qisqa_mazmun}}
+    </div>
+  {{/if}}
+
+  <div class="elon-inline-2d99d7e657">
+{{elon.toliq_matn}}
+  </div>
+
+  {{#if elon.amal_muddati}}
+    <div class="elon-inline-d265a6b9b9 alert info">
+      ℹ️ Ushbu e'lonning amal qilish muddati: <strong>{{sana elon.amal_muddati}}</strong> gacha.
+    </div>
+  {{/if}}
+
+  <div class="elon-inline-fca8257e58 spread mt">
+    <div>
+      <small class="muted">
+        Muallif: <strong>{{elon.muallif_familiya}} {{elon.muallif_ism}}</strong> ({{rol elon.muallif_rol}})<br>
+        Ko'rishlar soni: {{elon.korishlar_soni}} ta
+      </small>
+    </div>
+
+    {{#if (or nav.admin nav.manager)}}
+      <div class="elon-inline-693434c7de">
+        <a href="/admin/elonlar/{{elon.id}}/oqiganlar" class="btn btn-sm">📊 Tanishish monitoringi</a>
+        <a href="/admin/elonlar/{{elon.id}}/tahrirlash" class="btn btn-sm">✏️ Tahrirlash</a>
+        <form method="post" action="/admin/elonlar/{{elon.id}}/ochirish" data-confirm="Haqiqatan ham bu e'lonni o'chirmoqchimisiz?" class="elon-inline-ff227d0632">
+          {{> csrf}}
+          <button type="submit" class="btn btn-sm btn-red">O'chirish</button>
+        </form>
+      </div>
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,133 @@
+<div class="head">
+  <div>
+    <h1>E'lonlar boshqaruvi</h1>
+    <span class="muted">E'lonlarni chop etish, tahrirlash va nazorat qilish</span>
+  </div>
+  <div class="actions">
+    <a href="/elonlar" class="btn">E'lonlar lentasi</a>
+    <a href="/admin/elonlar/yangi" class="btn btn-primary">+ Yangi e'lon yaratish</a>
+  </div>
+</div>
+
+{{!-- Statistika kartalari --}}
+<div class="elon-inline-b75fad0009 grid stats">
+  <div class="stat blue">
+    <b>{{stats.jami}}</b>
+    <span>Jami e'lonlar</span>
+  </div>
+  <div class="stat green">
+    <b>{{stats.faol}}</b>
+    <span>Faol holatda</span>
+  </div>
+  <div class="stat">
+    <b>{{stats.qadalgan}}</b>
+    <span>Yuqoriga qadalgan</span>
+  </div>
+  <div class="stat gray">
+    <b>{{stats.imtihonlar}}</b>
+    <span>Imtihon jadvallari</span>
+  </div>
+  <div class="stat red">
+    <b>{{stats.muhimlar}}</b>
+    <span>Muhim / Shoshilinch</span>
+  </div>
+</div>
+
+{{!-- Filter va qidiruv --}}
+<div class="elon-inline-65cef6494a filters card">
+  <div class="elon-inline-0c29fb9a55">
+    <div class="elon-inline-1a1daae3ce">
+      <a href="/admin/elonlar" class="btn btn-sm {{#if (not kategoriya)}}btn-primary{{/if}}">Barchasi</a>
+      <a href="/admin/elonlar?kategoriya=yangilik" class="btn btn-sm {{#if (eq kategoriya 'yangilik')}}btn-primary{{/if}}">Yangiliklar</a>
+      <a href="/admin/elonlar?kategoriya=imtihon" class="btn btn-sm {{#if (eq kategoriya 'imtihon')}}btn-primary{{/if}}">Imtihonlar</a>
+      <a href="/admin/elonlar?kategoriya=dekanat" class="btn btn-sm {{#if (eq kategoriya 'dekanat')}}btn-primary{{/if}}">Dekanat xabarlari</a>
+      <a href="/admin/elonlar?kategoriya=muhim" class="btn btn-sm {{#if (eq kategoriya 'muhim')}}btn-primary{{/if}}">Muhim</a>
+    </div>
+
+    <form method="get" action="/admin/elonlar" class="elon-inline-56c1477539">
+      {{#if kategoriya}}<input type="hidden" name="kategoriya" value="{{kategoriya}}">{{/if}}
+      <input type="search" name="q" value="{{q}}" placeholder="Izlash..." class="elon-inline-ea75eaebf9">
+      <button type="submit" class="btn btn-sm">Izlash</button>
+      {{#if q}}<a href="/admin/elonlar" class="btn btn-sm">X</a>{{/if}}
+    </form>
+  </div>
+</div>
+
+{{!-- E'lonlar jadvali --}}
+{{#if elonlar.length}}
+  <div class="table-wrap">
+    <table class="stack">
+      <thead>
+        <tr>
+          <th>Sarlavha</th>
+          <th>Kategoriya</th>
+          <th>Qamrov</th>
+          <th>Sana</th>
+          <th>O'qildi</th>
+          <th>Qadalgan</th>
+          <th>Holati</th>
+          <th class="actions">Amallar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each elonlar}}
+          <tr>
+            <td data-l="Sarlavha">
+              <strong><a href="/elonlar/{{id}}">{{sarlavha}}</a></strong>
+              {{#if (eq daraja 'shoshilinch')}}<br><span class="elon-inline-b5a168e7a3 badge b-rad_etildi">Shoshilinch</span>{{/if}}
+            </td>
+            <td data-l="Kategoriya">
+              {{#if (eq kategoriya 'yangilik')}}<span class="elon-inline-d989e5a3e3 badge">Yangilik</span>{{/if}}
+              {{#if (eq kategoriya 'imtihon')}}<span class="elon-inline-af8066b508 badge">Imtihon</span>{{/if}}
+              {{#if (eq kategoriya 'dekanat')}}<span class="elon-inline-721fffeda5 badge">Dekanat</span>{{/if}}
+              {{#if (eq kategoriya 'muhim')}}<span class="elon-inline-b7a3cb3724 badge">Muhim</span>{{/if}}
+            </td>
+            <td data-l="Qamrov">
+              <small>
+                {{#if fakultet_nomi}}{{fakultet_nomi}}{{else}}Barcha fakultetlar{{/if}}<br>
+                {{#if guruh_nomi}}Guruh: {{guruh_nomi}}{{else}}Barcha guruhlar{{/if}}
+                {{#if kurs}}({{kurs}}-kurs){{/if}}
+              </small>
+            </td>
+            <td data-l="Sana" class="mono">
+              <small>{{sana created_at}}</small>
+            </td>
+            <td data-l="O'qildi" class="mono">
+              <a href="/admin/elonlar/{{id}}/oqiganlar" title="Kimlar o'qiganini ko'rish" class="btn btn-sm">
+                {{oqilganlar_soni}} ta 📊
+              </a>
+            </td>
+            <td data-l="Qadalgan">
+              <button
+                      hx-post="/admin/elonlar/{{id}}/pin"
+                      hx-swap="outerHTML"
+                      title="Qadash holatini o'zgartirish" class="btn btn-sm">
+                {{#if is_pinned}}<span class="badge b-on">Qadalgan</span>{{else}}<span class="badge b-off">Oddiy</span>{{/if}}
+              </button>
+            </td>
+            <td data-l="Holati">
+              <button
+                      hx-post="/admin/elonlar/{{id}}/status"
+                      hx-swap="outerHTML"
+                      title="Faollik holatini almashtirish" class="btn btn-sm">
+                {{#if status}}<span class="badge b-on">Faol</span>{{else}}<span class="badge b-off">Nofaol</span>{{/if}}
+              </button>
+            </td>
+            <td data-l="Amallar" class="actions">
+              <a href="/admin/elonlar/{{id}}/tahrirlash" title="Tahrirlash" class="btn btn-sm">✏️</a>
+              <form method="post" action="/admin/elonlar/{{id}}/ochirish" data-confirm="Haqiqatan ham bu e'lonni o'chirmoqchimisiz?" class="elon-inline-0b2a28daa7">
+                {{> csrf}}
+                <button type="submit" title="O'chirish" class="btn btn-sm btn-red">🗑️</button>
+              </form>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="card empty">
+    <p>Hozircha e'lonlar kiritilmagan.</p>
+    <p class="mt"><a href="/admin/elonlar/yangi" class="btn btn-primary btn-sm">+ Birinchi e'lonni qo'shish</a></p>
+  </div>
+{{/if}}

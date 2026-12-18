@@ -1,0 +1,26 @@
+<section class="head spread"><div><h1>Yutuq tafsilotlari</h1><p class="muted">{{item.nomi}}</p></div><a class="btn" href="/iqtidorli_talabalar">Ro‘yxatga qaytish</a></section>
+<section class="card">
+  <div class="grid two">
+    <div><span class="muted">Talaba</span><p><strong>{{item.familiya}} {{item.ism}} {{item.ochestva}}</strong></p></div>
+    <div><span class="muted">Guruh / kurs</span><p><strong>{{item.guruh}} / {{item.kurs}}</strong></p></div>
+    <div><span class="muted">Yo‘nalish</span><p><strong>{{typeLabel}}</strong></p></div>
+    <div><span class="muted">Daraja</span><p><strong>{{item.daraja}}</strong></p></div>
+    <div><span class="muted">Sana</span><p><strong>{{sana item.sana}}</strong></p></div>
+    <div><span class="muted">Natija</span><p><strong>{{item.natija}}</strong></p></div>
+    <div><span class="muted">Tashkilotchi</span><p><strong>{{item.tashkilot}}</strong></p></div>
+    <div><span class="muted">Holat</span><p><strong>{{statusLabel}}</strong></p></div>
+  </div>
+  <div class="field"><span class="muted">Tavsif</span><p>{{item.tavsif}}</p></div>
+  {{#if item.dalil_url}}<p><a href="{{item.dalil_url}}" target="_blank" rel="noopener noreferrer">Sertifikat / dalilni ochish</a></p>{{/if}}
+  {{#if item.izoh}}<div class="alert info">Ko‘rib chiqish izohi: {{item.izoh}}</div>{{/if}}
+  {{#if isOwner}}{{#if (eq item.status 'kutilmoqda')}}<a class="btn btn-primary" href="/iqtidorli_talabalar/{{item.id}}/tahrirlash">Tahrirlash</a>{{/if}}{{/if}}
+</section>
+{{#if canReview}}
+<section class="card"><h2>Yutuqni ko‘rib chiqish</h2>
+  <form method="post" action="/iqtidorli_talabalar/{{item.id}}/review" data-once>
+    {{> csrf}}
+    <div class="field"><label for="izoh">Izoh (ixtiyoriy, rad etishda sabab yozing)</label><textarea id="izoh" name="izoh" rows="3" maxlength="1000"></textarea></div>
+    <div class="row"><button class="btn btn-green" type="submit" name="status" value="tasdiqlandi">Tasdiqlash</button><button class="btn btn-red" type="submit" name="status" value="rad_etildi" data-confirm="Yutuqni rad etmoqchimisiz?">Rad etish</button></div>
+  </form>
+</section>
+{{/if}}

@@ -1,0 +1,13 @@
+<section class="head"><div><h1>Menga kelgan takliflar</h1><p class="muted">Taklifni qabul qilish majburiy emas. Qabul qilsangiz, tadbirning aniq sanasi, vaqti va manzili ko‘rinadi.</p></div></section>
+{{#each invitations}}
+  <article class="card">
+    <div class="spread"><span class="badge">{{turi_label}}</span><span>{{#if (eq javob 'qabul_qildi')}}<span class="badge b-qabul_qilindi">Qabul qilingan</span>{{else if (eq javob 'rad etdi')}}<span class="badge b-rad_etildi">Rad etilgan</span>{{else}}<span class="badge b-kutilmoqda">Javob kutilmoqda</span>{{/if}}</span></div>
+    <h2>{{nomi}}</h2><p>{{tavsif}}</p>
+    {{#if (eq tavsiya_turi 'fakultet')}}<p class="muted">Sizning fakultetingiz tadbir yo‘nalishiga mos kelgani uchun taklif yuborildi.</p>{{else}}<p class="muted">Tasdiqlangan yutuqlaringiz tadbir mavzusiga mos kelgani uchun taklif yuborildi.</p>{{/if}}
+    <dl class="kv"><dt>Sana</dt><dd>{{this.sana}}</dd><dt>Vaqt</dt><dd>{{boshlanish_vaqti}}</dd><dt>Manzil</dt><dd>{{manzil}}</dd><dt>Tashkilotchi</dt><dd>{{tashkilotchi}}</dd></dl>
+    {{#if (eq javob 'kutilmoqda')}}<div class="spread mt">
+      <form method="post" action="/iqtidorli_talabalar/takliflar/{{taklif_id}}/javob">{{> csrf}}<input type="hidden" name="javob" value="qabul_qildi"><button class="btn btn-green" type="submit">Taklifni qabul qilish</button></form>
+      <form method="post" action="/iqtidorli_talabalar/takliflar/{{taklif_id}}/javob">{{> csrf}}<input type="hidden" name="javob" value="rad etdi"><button class="btn btn-red" type="submit">Rad etish</button></form>
+    </div>{{/if}}
+  </article>
+{{else}}<div class="card empty">Sizga hozircha taklif kelmagan.</div>{{/each}}

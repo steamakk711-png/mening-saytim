@@ -1,0 +1,197 @@
+<p><a href="/admin/elonlar" class="muted">← E'lonlar boshqaruviga qaytish</a></p>
+
+<div class="head">
+  <div>
+    <h1>{{#if isNew}}Yangi e'lon yaratish{{else}}E'lonni tahrirlash{{/if}}</h1>
+    <span class="muted">Barcha majburiy maydonlarni to'ldiring</span>
+  </div>
+</div>
+
+<form method="post" action="{{#if isNew}}/admin/elonlar{{else}}/admin/elonlar/{{elon.id}}{{/if}}" data-once class="card elon-inline-6c0f8d518b">
+  {{> csrf}}
+
+  {{!-- Sarlavha --}}
+  <div class="elon-inline-045aac899d field">
+    <label for="f-sarlavha" class="elon-inline-77ab651597">
+      Sarlavha <span class="elon-inline-4d8c49ea5c">*</span>
+    </label>
+    <input type="text" id="f-sarlavha" name="sarlavha" value="{{elon.sarlavha}}" required maxlength="200"
+           placeholder="E'lon sarlavhasini kiriting..." class="elon-inline-66239febe2">
+    {{> err msg=errors.sarlavha}}
+  </div>
+
+  {{!-- Kategoriya va daraja --}}
+  <div class="elon-inline-045aac899d grid two">
+    <div class="field">
+      <label for="field-kategoriya" class="elon-inline-77ab651597">
+        Kategoriya <span class="elon-inline-4d8c49ea5c">*</span>
+      </label>
+      <select id="field-kategoriya" name="kategoriya" required class="elon-inline-e9bdd18876">
+        {{#if nav.admin}}
+          <option value="yangilik" {{#if (eq elon.kategoriya 'yangilik')}}selected{{/if}}>Universitet yangiliklari</option>
+        {{/if}}
+        <option value="imtihon" {{#if (eq elon.kategoriya 'imtihon')}}selected{{/if}}>Imtihon sanalari</option>
+        <option value="dekanat" {{#if (eq elon.kategoriya 'dekanat')}}selected{{/if}}>Dekanat xabari</option>
+        <option value="muhim" {{#if (eq elon.kategoriya 'muhim')}}selected{{/if}}>Muhim ogohlantirish</option>
+      </select>
+      {{> err msg=errors.kategoriya}}
+    </div>
+
+    <div class="field">
+      <label for="f-daraja" class="elon-inline-77ab651597">Muhimlik darajasi:</label>
+      <select id="f-daraja" name="daraja" class="elon-inline-e9bdd18876">
+        <option value="oddiy" {{#if (eq elon.daraja 'oddiy')}}selected{{/if}}>Oddiy</option>
+        <option value="muhim" {{#if (eq elon.daraja 'muhim')}}selected{{/if}}>Muhim</option>
+        <option value="shoshilinch" {{#if (eq elon.daraja 'shoshilinch')}}selected{{/if}}>Shoshilinch (Qizil banner)</option>
+      </select>
+      {{> err msg=errors.daraja}}
+    </div>
+  </div>
+
+  {{!-- Imtihon tafsilotlari (Kategoriya: imtihon bo'lsa) --}}
+  <div id="imtihon-section" class="elon-exam-params{{#unless (eq elon.kategoriya 'imtihon')}} is-hidden{{/unless}}">
+    <h3 class="elon-inline-8ff84dfe3b">📅 Imtihon parametrlari</h3>
+
+    <div class="elon-inline-72d6c38e5f grid two">
+      <div class="field">
+        <label for="f-fan" class="elon-inline-138bc00941">Fan nomi:</label>
+        <input type="text" id="f-fan" name="fan_nomi" value="{{elon.fan_nomi}}" placeholder="Masalan: Web dasturlash" class="elon-inline-27d153e32c">
+        {{> err msg=errors.fan_nomi}}
+      </div>
+
+      <div class="field">
+        <label for="f-nazorat" class="elon-inline-138bc00941">Nazorat turi:</label>
+        <select id="f-nazorat" name="nazorat_turi" class="elon-inline-27d153e32c">
+          <option value="oraliq" {{#if (eq elon.nazorat_turi 'oraliq')}}selected{{/if}}>Oraliq nazorat</option>
+          <option value="yakuniy" {{#if (or (eq elon.nazorat_turi 'yakuniy') (not elon.nazorat_turi))}}selected{{/if}}>Yakuniy nazorat</option>
+          <option value="qayta" {{#if (eq elon.nazorat_turi 'qayta')}}selected{{/if}}>Qayta topshirish</option>
+        </select>
+        {{> err msg=errors.nazorat_turi}}
+      </div>
+    </div>
+
+    <div class="elon-inline-5528424080 grid stats">
+      <div class="field">
+        <label for="f-i-sana" class="elon-inline-138bc00941">Imtihon sanasi:</label>
+        <input type="date" id="f-i-sana" name="imtihon_sanasi" value="{{elon.imtihon_sanasi}}" class="elon-inline-27d153e32c">
+        {{> err msg=errors.imtihon_sanasi}}
+      </div>
+
+      <div class="field">
+        <label for="f-bosh-vaqt" class="elon-inline-138bc00941">Boshlanish vaqti:</label>
+        <input type="time" id="f-bosh-vaqt" name="boshlanish_vaqti" value="{{elon.boshlanish_vaqti}}" class="elon-inline-27d153e32c">
+        {{> err msg=errors.boshlanish_vaqti}}
+      </div>
+
+      <div class="field">
+        <label for="f-tug-vaqt" class="elon-inline-138bc00941">Tugash vaqti:</label>
+        <input type="time" id="f-tug-vaqt" name="tugash_vaqti" value="{{elon.tugash_vaqti}}" class="elon-inline-27d153e32c">
+        {{> err msg=errors.tugash_vaqti}}
+      </div>
+
+      <div class="field">
+        <label for="f-xona" class="elon-inline-138bc00941">Bino va xona:</label>
+        <input type="text" id="f-xona" name="bino_xona" value="{{elon.bino_xona}}" placeholder="Masalan: 3-bino, 214-xona" class="elon-inline-27d153e32c">
+        {{> err msg=errors.bino_xona}}
+      </div>
+    </div>
+
+    {{#if xodimlar.length}}
+      <div class="field">
+        <label for="f-masul" class="elon-inline-138bc00941">Mas'ul o'qituvchi / xodim:</label>
+        <select id="f-masul" name="masul_xodim_id" class="elon-inline-27d153e32c">
+          <option value="">Tanlanmagan</option>
+          {{#each xodimlar}}
+            <option value="{{id}}" {{#if (eq id ../elon.masul_xodim_id)}}selected{{/if}}>{{familiya}} {{ism}} ({{rol role}})</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+  </div>
+
+  {{!-- Maqsadli auditoriya (Qamrov) --}}
+  <div class="elon-inline-ffa90d48d5 card">
+    <h3 class="elon-inline-4eb442a8b3">🎯 Qamrov va mo'ljallangan auditoriya</h3>
+    <div class="elon-inline-a393f40b24 grid stats">
+      {{#if fakultetlar.length}}
+        <div class="field">
+          <label for="f-fakultet-sel" class="elon-inline-cd9b6e92dd">Fakultet:</label>
+          <select id="f-fakultet-sel" name="fakultet_id" class="elon-inline-27d153e32c">
+            <option value="">Barcha fakultetlar</option>
+            {{#each fakultetlar}}
+              <option value="{{id}}" {{#if (eq id ../elon.fakultet_id)}}selected{{/if}}>{{nomi}}</option>
+            {{/each}}
+          </select>
+        </div>
+      {{/if}}
+
+      {{#if guruhlar.length}}
+        <div class="field">
+          <label for="f-guruh-sel" class="elon-inline-cd9b6e92dd">Guruh:</label>
+          <select id="f-guruh-sel" name="guruh_id" class="elon-inline-27d153e32c">
+            <option value="">Barcha guruhlar</option>
+            {{#each guruhlar}}
+              <option value="{{id}}" {{#if (eq id ../elon.guruh_id)}}selected{{/if}}>{{nomi}}</option>
+            {{/each}}
+          </select>
+        </div>
+      {{/if}}
+
+      <div class="field">
+        <label for="f-kurs-sel" class="elon-inline-cd9b6e92dd">Kurs:</label>
+        <select id="f-kurs-sel" name="kurs" class="elon-inline-27d153e32c">
+          <option value="">Barcha kurslar</option>
+          <option value="1" {{#if (eq elon.kurs 1)}}selected{{/if}}>1-kurs</option>
+          <option value="2" {{#if (eq elon.kurs 2)}}selected{{/if}}>2-kurs</option>
+          <option value="3" {{#if (eq elon.kurs 3)}}selected{{/if}}>3-kurs</option>
+          <option value="4" {{#if (eq elon.kurs 4)}}selected{{/if}}>4-kurs</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Qisqa mazmun --}}
+  <div class="elon-inline-045aac899d field">
+    <label for="f-qisqa" class="elon-inline-77ab651597">
+      Qisqa mazmun (annotatsiya):
+    </label>
+    <textarea id="f-qisqa" name="qisqa_mazmun" rows="2" maxlength="500" placeholder="Ro'yxat kartochkasida ko'rinadigan qisqacha tavsif..." class="elon-inline-347b09ac60">{{elon.qisqa_mazmun}}</textarea>
+    {{> err msg=errors.qisqa_mazmun}}
+  </div>
+
+  {{!-- To'liq matn --}}
+  <div class="elon-inline-045aac899d field">
+    <label for="f-toliq" class="elon-inline-77ab651597">
+      To'liq matn <span class="elon-inline-4d8c49ea5c">*</span>
+    </label>
+    <textarea id="f-toliq" name="toliq_matn" rows="6" required placeholder="E'lonning to'liq matnini yozing..." class="elon-inline-347b09ac60">{{elon.toliq_matn}}</textarea>
+    {{> err msg=errors.toliq_matn}}
+  </div>
+
+  {{!-- Amal muddati va Pinned --}}
+  <div class="elon-inline-b75fad0009 grid two">
+    <div class="field">
+      <label for="f-amal" class="elon-inline-f6d2dce40d">Amal qilish muddati (ixtiyoriy):</label>
+      <input type="date" id="f-amal" name="amal_muddati" value="{{elon.amal_muddati}}" class="elon-inline-e9bdd18876">
+      <small class="muted">Ushbu sanadan keyin e'lon bannerdan avtomatik tushadi</small>
+      {{> err msg=errors.amal_muddati}}
+    </div>
+
+    <div class="elon-inline-0d4d07346e field">
+      <input type="checkbox" id="f-pin" name="is_pinned" {{#if elon.is_pinned}}checked{{/if}} class="elon-inline-c8a2cb8980">
+      <label for="f-pin" class="elon-inline-d761751e21">
+        Yuqoriga qadash (Bosh sahifa bannerida ko'rsatish)
+      </label>
+    </div>
+  </div>
+
+  {{!-- Submit tugmalari --}}
+  <div class="elon-inline-18756924ea">
+    <button type="submit" class="btn btn-primary btn-lg">
+      {{#if isNew}}Chop etish{{else}}O'zgarishlarni saqlash{{/if}}
+    </button>
+    <a href="/admin/elonlar" class="btn btn-lg">Bekor qilish</a>
+  </div>
+</form>
+
+<script src="/p/elonlar/js/elonlar.js"></script>

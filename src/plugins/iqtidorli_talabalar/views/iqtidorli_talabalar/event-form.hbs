@@ -1,0 +1,21 @@
+<section class="head"><div><h1>Tadbir / olimpiada yaratish</h1><p class="muted">Avval sohaga mos fakultetlarni tanlang. Kalit so‘zlar boshqa fakultetdagi tasdiqlangan yutuqlari mos keladigan talabalarni aniqlaydi.</p></div></section>
+<form method="post" action="/iqtidorli_talabalar/tadbirlar" class="card">
+  {{> csrf}}
+  <div class="row">
+    <div class="field"><label for="nomi">Tadbir nomi *</label><input id="nomi" name="nomi" required maxlength="180" value="{{item.nomi}}" placeholder="Masalan: Dasturlash bo‘yicha olimpiada"></div>
+    <div class="field"><label for="turi">Tadbir turi *</label><select id="turi" name="turi" required>{{#each types}}<option value="{{value}}" {{#if (eq ../item.turi value)}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="field"><label for="sana">Sana *</label><input id="sana" type="date" name="sana" required value="{{item.sana}}"></div>
+    <div class="field"><label for="boshlanish_vaqti">Boshlanish vaqti *</label><input id="boshlanish_vaqti" type="time" name="boshlanish_vaqti" required value="{{item.boshlanish_vaqti}}"></div>
+    <div class="field"><label for="tashkilotchi">Tashkilotchi</label><input id="tashkilotchi" name="tashkilotchi" maxlength="180" value="{{item.tashkilotchi}}"></div>
+    <div class="field"><label for="manzil">Manzil / xona *</label><input id="manzil" name="manzil" required maxlength="250" value="{{item.manzil}}" placeholder="Masalan: 2-bino, 305-xona"></div>
+    <div class="field"><label for="tavsif">Tavsif</label><textarea id="tavsif" name="tavsif" rows="3" maxlength="3000">{{item.tavsif}}</textarea></div>
+  </div>
+  <fieldset><legend>Yo‘nalishga mos fakultetlar *</legend>
+    <p class="muted">Tanlangan fakultetlarning faol talabalari birinchi navbatda taklif oladi.</p>
+    <div class="multi">{{#each faculties}}<label class="check"><input type="checkbox" name="fakultet_ids" value="{{id}}" {{#if (includes ../item.fakultet_ids id)}}checked{{/if}}> {{nomi}}</label>{{/each}}</div>
+  </fieldset>
+  <div class="field"><label for="guruh_kodlari">Tegishli guruhlar / yo‘nalish kodlari (ixtiyoriy)</label><input id="guruh_kodlari" name="guruh_kodlari" maxlength="500" value="{{item.guruh_kodlari}}" placeholder="Dasturiy injiniring-22, AT-23"><p class="hint">Asosiy bazada alohida yo‘nalish ustuni mavjud emas. Shu sababli guruh nomlari orqali aniq yo‘nalishdagi talabalarni ham belgilash mumkin.</p></div>
+  <div class="field"><label for="kalit_sozlar">Kalit so‘zlar (vergul bilan ajrating)</label><input id="kalit_sozlar" name="kalit_sozlar" maxlength="500" value="{{item.kalit_sozlar}}" placeholder="dasturlash, python, algoritm, web, frontend"><p class="hint">Boshqa fakultetlarda o‘qiydigan, lekin tasdiqlangan yutuqlari shu mavzuga mos talabalar ham taklifga qo‘shiladi. Masalan, dasturlash olimpiadasi uchun: python, algoritm, dasturlash.</p></div>
+  {{#if error}}<p class="alert err">{{error}}</p>{{/if}}
+  <div class="spread"><a class="btn" href="/iqtidorli_talabalar/tadbirlar">Bekor qilish</a><button class="btn btn-primary" type="submit">Tadbir yaratish va taklif yuborish</button></div>
+</form>

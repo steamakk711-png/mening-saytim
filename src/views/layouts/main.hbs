@@ -6,6 +6,7 @@
   <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
   <title>{{#if title}}{{title}} — {{/if}}Tashkent International University (TIU)</title>
   <link rel="stylesheet" href="/css/app.css?v=5">
+  <link rel="stylesheet" href="/p/elonlar/css/elonlar.css?v=1">
   <script src="/js/ui.js?v=5"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
@@ -32,6 +33,7 @@
       <a href="/eslatmalarim" class="{{#if (eq path '/eslatmalarim')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg><span>Eslatmalarim</span></a>
       {{#if nav.sender}}<a href="/xabarlar" class="{{#if (or (eq path '/xabarlar') (eq path '/xabarlar/yangi'))}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#send"/></svg><span>Xabar yuborish</span></a>{{/if}}
       <a href="/bolimlar" class="{{#if (eq path '/bolimlar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#org"/></svg><span>Bo'limlar</span></a>
+      {{#each pluginNav}}<a href="{{href}}" class="{{#if active}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#grid"/></svg><span>{{label}}</span></a>{{/each}}
       {{#if nav.manager}}
         <a href="/admin/users" class="{{#if (eq path '/admin/users')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg><span>Foydalanuvchilar</span></a>
         <a href="/admin/guruhlar" class="{{#if (eq path '/admin/guruhlar')}}on{{/if}}"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg><span>Guruhlar</span></a>

@@ -1,0 +1,4 @@
+<section class="head"><div><h1>{{tadbir.nomi}} — volontyorlar</h1><p class="muted">Jami bronlar: {{bronlar.length}}</p></div><div class="row"><a class="btn" href="/admin/volontyorlik/{{tadbir.id}}/export">CSV eksport</a><a href="/admin/volontyorlik">Orqaga</a></div></section>
+{{#if bronlar.length}}<div class="table-wrap"><table class="table stack"><thead><tr><th>Talaba</th><th>Login</th><th>Guruh</th><th>Kurs</th><th>Bron vaqti</th><th>Holat</th></tr></thead><tbody>
+{{#each bronlar}}<tr><td data-l="Talaba">{{familiya}} {{ism}} {{ochestva}}</td><td data-l="Login">{{login}}</td><td data-l="Guruh">{{guruh}}</td><td data-l="Kurs">{{kurs}}</td><td data-l="Bron vaqti">{{bron_vaqti}}</td><td data-l="Holat">{{status}}</td></tr>{{/each}}
+</tbody></table></div>{{else}}<div class="card empty">Hozircha bronlar mavjud emas.</div>{{/if}}

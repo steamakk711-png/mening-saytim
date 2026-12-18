@@ -1,0 +1,3 @@
+.vol-card-meta { display:flex; flex-wrap:wrap; gap:.5rem 1rem; color:var(--muted, #667085); }
+.vol-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+@media (max-width:600px) { .vol-form-grid { grid-template-columns:1fr; } }

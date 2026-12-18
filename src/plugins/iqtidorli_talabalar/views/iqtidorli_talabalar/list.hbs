@@ -1,0 +1,22 @@
+<section class="head spread"><div><h1>Iqtidorli talabalar</h1><p class="muted">Talabalar yutuqlari va ko‘rib chiqish holatlari.</p></div><a class="btn btn-primary" href="/iqtidorli_talabalar/tadbirlar">Tadbirlar va takliflar</a></section>
+<section class="grid stats">
+  <div class="stat"><span>Jami yutuqlar</span><strong>{{stats.jami}}</strong></div>
+  <div class="stat"><span>Ko‘rib chiqilmoqda</span><strong>{{stats.kutilmoqda}}</strong></div>
+  <div class="stat"><span>Tasdiqlangan</span><strong>{{stats.tasdiqlandi}}</strong></div>
+  <div class="stat"><span>Talabalar</span><strong>{{stats.talabalar}}</strong></div>
+</section>
+<section class="card">
+  <form method="get" action="/iqtidorli_talabalar" class="filters">
+    <div class="field"><label for="q">Qidirish</label><input id="q" name="q" value="{{filters.q}}" placeholder="Talaba, guruh yoki yutuq"></div>
+    <div class="field"><label for="turi">Yo‘nalish</label><select id="turi" name="turi"><option value="">Barchasi</option><option value="tadbir" {{sel filters.turi 'tadbir'}}>Tadbir</option><option value="olimpiada" {{sel filters.turi 'olimpiada'}}>Olimpiada</option><option value="sport" {{sel filters.turi 'sport'}}>Sport</option><option value="ilmiy" {{sel filters.turi 'ilmiy'}}>Ilmiy</option><option value="ijodiy" {{sel filters.turi 'ijodiy'}}>Ijodiy</option><option value="boshqa" {{sel filters.turi 'boshqa'}}>Boshqa</option></select></div>
+    <div class="field"><label for="status">Holat</label><select id="status" name="status"><option value="">Barchasi</option><option value="kutilmoqda" {{sel filters.status 'kutilmoqda'}}>Ko‘rib chiqilmoqda</option><option value="tasdiqlandi" {{sel filters.status 'tasdiqlandi'}}>Tasdiqlandi</option><option value="rad_etildi" {{sel filters.status 'rad_etildi'}}>Rad etildi</option></select></div>
+    <button class="btn btn-primary" type="submit">Filtrlash</button>
+  </form>
+  {{#if rows.length}}
+  <div class="table-wrap"><table class="table stack"><thead><tr><th>Talaba</th><th>Guruh</th><th>Yutuq</th><th>Yo‘nalish</th><th>Sana</th><th>Holat</th><th></th></tr></thead><tbody>
+  {{#each rows}}
+    <tr><td data-l="Talaba">{{familiya}} {{ism}} {{ochestva}}</td><td data-l="Guruh">{{guruh}}</td><td data-l="Yutuq"><a href="/iqtidorli_talabalar/{{id}}">{{nomi}}</a></td><td data-l="Yo‘nalish">{{lookup ../typeLabels turi}}</td><td data-l="Sana">{{this.sana}}</td><td data-l="Holat"><span class="badge">{{lookup ../statusLabels status}}</span></td><td class="actions"><a class="btn btn-sm" href="/iqtidorli_talabalar/{{id}}">Batafsil</a></td></tr>
+  {{/each}}
+  </tbody></table></div>
+  {{else}}<p class="empty">Tanlangan shartlar bo‘yicha yutuqlar topilmadi.</p>{{/if}}
+</section>

@@ -1,0 +1,110 @@
+<p><a href="/admin/elonlar" class="muted">← E'lonlar boshqaruviga qaytish</a></p>
+
+<div class="head">
+  <div>
+    <h1>Tanishish tahlili: {{elon.sarlavha}}</h1>
+    <span class="muted">
+      Qamrov: {{#if elon.fakultet_nomi}}{{elon.fakultet_nomi}}{{else}}Barcha fakultetlar{{/if}}
+      {{#if elon.guruh_nomi}}· Guruh: {{elon.guruh_nomi}}{{/if}}
+      {{#if elon.kurs}}· {{elon.kurs}}-kurs{{/if}}
+    </span>
+  </div>
+  <div class="actions">
+    <a href="/elonlar/{{elon.id}}" class="btn">E'lonni ko'rish</a>
+  </div>
+</div>
+
+{{!-- Statistika kartalari --}}
+<div class="elon-inline-045aac899d grid stats">
+  <div class="stat blue">
+    <b>{{statistika.jami}}</b>
+    <span>Jami talabalar</span>
+  </div>
+  <div class="stat green">
+    <b>{{statistika.oqiganlarSoni}}</b>
+    <span>Tanishgan (O'qigan)</span>
+  </div>
+  <div class="stat red">
+    <b>{{statistika.oqimaganlarSoni}}</b>
+    <span>Hali o'qimagan</span>
+  </div>
+  <div class="stat">
+    <b>{{statistika.foiz}}%</b>
+    <span>Qamrov darajasi</span>
+  </div>
+</div>
+
+{{!-- Progress bar --}}
+<div class="elon-inline-6f123f8033 card">
+  <div class="elon-inline-4feedf8e61 spread">
+    <strong>Tanishish ko'rsatkichi</strong>
+    <span class="mono"><b>{{statistika.foiz}}%</b> ({{statistika.oqiganlarSoni}} / {{statistika.jami}})</span>
+  </div>
+  <progress max="100" value="{{statistika.foiz}}" class="elon-read-progress">{{statistika.foiz}}%</progress>
+</div>
+
+<div class="grid two">
+  {{!-- Hali o'qimagan talabalar --}}
+  <section class="elon-inline-0221bbceb8 card">
+    <h2 class="elon-inline-4d8c49ea5c">⚠️ Hali tanishmaganlar ({{statistika.oqimaganlarSoni}} ta)</h2>
+    <p class="elon-inline-64b976ee3d muted">Shoshilinch xabar bo'lsa, ushbu talabalar bilan bog'lanish tavsiya etiladi.</p>
+
+    {{#if oqimaganlar.length}}
+      <div class="table-wrap">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>F.I.SH.</th>
+              <th>Guruh</th>
+              <th>Telefon</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each oqimaganlar}}
+              <tr>
+                <td data-l="F.I.SH."><strong>{{familiya}} {{ism}}</strong></td>
+                <td data-l="Guruh">{{guruh}}</td>
+                <td data-l="Telefon" class="mono">
+                  {{#if phone}}<a href="tel:{{phone}}">{{phone}}</a>{{else}}<span class="muted">—</span>{{/if}}
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{else}}
+      <div class="alert ok">Barcha talabalar e'lon bilan tanishib chiqqan! 🎉</div>
+    {{/if}}
+  </section>
+
+  {{!-- Tanishgan talabalar --}}
+  <section class="elon-inline-810c71bb8e card">
+    <h2 class="elon-inline-3cc0ca41ff">✓ Tanishgan talabalar ({{statistika.oqiganlarSoni}} ta)</h2>
+    <p class="elon-inline-64b976ee3d muted">E'lonni o'qigan va "Tanishdim" deb tasdiqlaganlar.</p>
+
+    {{#if oqiganlar.length}}
+      <div class="table-wrap">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>F.I.SH.</th>
+              <th>Guruh</th>
+              <th>Tanishgan vaqti</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each oqiganlar}}
+              <tr>
+                <td data-l="F.I.SH.">{{familiya}} {{ism}}</td>
+                <td data-l="Guruh">{{guruh}}</td>
+                <td data-l="Vaqti" class="mono"><small>{{sana oqilgan_vaqt}}</small></td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{else}}
+      <p class="muted">Hozircha hech kim tanishmagan.</p>
+    {{/if}}
+  </section>
+</div>

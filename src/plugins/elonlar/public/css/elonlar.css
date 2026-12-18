@@ -1,0 +1,96 @@
+/* elonlar.css — elonlar plagini maxsus stillari */
+.choice-pinned {
+  border-left: 4px solid var(--brand) !important;
+  box-shadow: 0 2px 4px rgba(31, 95, 191, .08);
+}
+
+.choice-alert {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.choice-alert:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+
+/* Original inline styles moved here to comply with the site's strict CSP. */
+.elon-inline-b75fad0009 {margin-bottom: 20px;}
+.elon-inline-65cef6494a {padding: 10px 14px; margin-bottom: 16px;}
+.elon-inline-0c29fb9a55 {display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;}
+.elon-inline-1a1daae3ce {display: flex; gap: 6px; flex-wrap: wrap;}
+.elon-inline-56c1477539 {margin: 0; display: flex; gap: 6px;}
+.elon-inline-ea75eaebf9 {padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: .88rem; width: 180px;}
+.elon-inline-b5a168e7a3 {font-size: .75rem;}
+.elon-inline-d989e5a3e3 {background: var(--blue-soft); color: var(--blue);}
+.elon-inline-af8066b508 {background: #f3e8ff; color: #7e22ce;}
+.elon-inline-721fffeda5 {background: var(--green-soft); color: var(--green);}
+.elon-inline-b7a3cb3724 {background: var(--red-soft); color: var(--red);}
+.elon-inline-0b2a28daa7 {display: inline; margin: 0;}
+.elon-inline-6c0f8d518b {max-width: 800px;}
+.elon-inline-045aac899d {margin-bottom: 16px;}
+.elon-inline-77ab651597 {font-weight: 600; display: block; margin-bottom: 6px;}
+.elon-inline-4d8c49ea5c {color: var(--red);}
+.elon-inline-66239febe2 {width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem;}
+.elon-inline-e9bdd18876 {width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px;}
+.elon-inline-8ff84dfe3b {color: #6b21a8; margin-top: 0; margin-bottom: 12px;}
+.elon-inline-72d6c38e5f {margin-bottom: 12px;}
+.elon-inline-138bc00941 {font-weight: 500; display: block; margin-bottom: 4px;}
+.elon-inline-27d153e32c {width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px;}
+.elon-inline-5528424080 {margin-bottom: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));}
+.elon-inline-ffa90d48d5 {background: var(--bg); border: 1px solid var(--line); padding: 14px; margin-bottom: 16px;}
+.elon-inline-4eb442a8b3 {margin-top: 0; margin-bottom: 10px; font-size: .95rem;}
+.elon-inline-a393f40b24 {grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));}
+.elon-inline-cd9b6e92dd {font-size: .85rem; font-weight: 500; display: block; margin-bottom: 4px;}
+.elon-inline-347b09ac60 {width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; font-family: inherit;}
+.elon-inline-f6d2dce40d {font-weight: 500; display: block; margin-bottom: 6px;}
+.elon-inline-0d4d07346e {display: flex; align-items: center; gap: 8px; padding-top: 24px;}
+.elon-inline-c8a2cb8980 {width: 18px; height: 18px;}
+.elon-inline-d761751e21 {font-weight: 500; cursor: pointer;}
+.elon-inline-18756924ea {display: flex; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px;}
+.elon-inline-55cd0a5e8c {margin-bottom: 16px; padding: 12px 16px;}
+.elon-inline-9bf647d04d {display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;}
+.elon-inline-af2bfe716d {flex: 1; min-width: 140px;}
+.elon-inline-164a6917f5 {flex: 1; min-width: 160px;}
+.elon-inline-a602572713 {display: flex; gap: 6px;}
+.elon-inline-55b9fcea24 {background: #e0e7ff; color: #3730a3;}
+.elon-inline-c937f3b834 {margin-left: 8px;}
+.elon-inline-3eaa7b5ced {margin-bottom: 4px;}
+.elon-inline-b3960f07ef {align-items: center;}
+.elon-inline-eba923c40f {display: flex; gap: 8px; align-items: center;}
+.elon-inline-d9d0681320 {font-size: .85rem; margin-left: 6px;}
+.elon-inline-c5824837be {font-size: .85rem;}
+.elon-inline-d7c73290a4 {margin: 8px 0 6px;}
+.elon-inline-30f468762b {color: var(--ink);}
+.elon-inline-504278b337 {background: #faf5ff; border: 1px dashed #d8b4fe; border-radius: 6px; padding: 8px 12px; margin: 8px 0; font-size: .9rem;}
+.elon-inline-7f3cbaf643 {margin-bottom: 8px;}
+.elon-inline-24fb292ebd {align-items: center; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px;}
+.elon-inline-ff227d0632 {margin: 0;}
+.elon-inline-6f123f8033 {padding: 14px 16px; margin-bottom: 24px;}
+.elon-inline-4feedf8e61 {margin-bottom: 6px;}
+.elon-inline-0221bbceb8 {border-top: 4px solid var(--red);}
+.elon-inline-64b976ee3d {font-size: .88rem;}
+.elon-inline-810c71bb8e {border-top: 4px solid var(--green);}
+.elon-inline-3cc0ca41ff {color: var(--green);}
+.elon-inline-54d32d80db {margin-top: 10px;}
+.elon-inline-b292982c55 {background: var(--gray-soft);}
+.elon-inline-941e1dfb5e {margin: 12px 0 16px; font-size: 1.5rem; line-height: 1.3;}
+.elon-inline-9723079379 {background: #faf5ff; border: 1px solid #d8b4fe; border-radius: 8px; margin: 16px 0;}
+.elon-inline-366af7412d {color: #6b21a8; margin: 0;}
+.elon-inline-fa191d1162 {margin-left: 6px; background: #e9d5ff; color: #581c87;}
+.elon-inline-d9e9857429 {font-size: 1.05rem; font-weight: 500; color: var(--ink); margin-bottom: 16px; padding: 12px; background: var(--bg); border-radius: 6px;}
+.elon-inline-2d99d7e657 {font-size: 1rem; line-height: 1.6; white-space: pre-wrap; margin: 16px 0; color: #222;}
+.elon-inline-d265a6b9b9 {margin-top: 16px;}
+.elon-inline-fca8257e58 {border-top: 1px solid var(--line); padding-top: 14px; margin-top: 24px; align-items: center;}
+.elon-inline-693434c7de {display: flex; gap: 8px;}
+
+/* E'lonlar plugin semantic styles */
+.elon-alert-border { margin-bottom: 12px; border-left: 4px solid var(--yellow); }
+.choice-alert.err.elon-alert-border { border-left-color: var(--red); }
+.choice-alert.warn.elon-alert-border { border-left-color: var(--yellow); }
+.elon-pinned-card { margin-bottom: 14px; position: relative; }
+.choice-pinned { border-left: 4px solid var(--brand) !important; position: relative; }
+.elon-exam-params { background: #faf5ff; border: 1px solid #d8b4fe; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.elon-read-progress { display: block; width: 100%; height: 14px; margin: 8px 0 20px; border: 0; border-radius: 8px; overflow: hidden; accent-color: var(--green); }
+.elon-inline-forms input, .elon-inline-forms select, .elon-inline-forms textarea { max-width: 100%; }
+.is-hidden { display: none !important; }

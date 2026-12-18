@@ -1,26 +1,22 @@
-# Render Blueprint: Web Service + PostgreSQL (bir region)
-databases:
-  - name: dekanat-db
-    region: frankfurt
-    plan: free            # prod uchun pullik tarif (backup bilan)
-    postgresMajorVersion: "16"
-
+# Render Blueprint: Web Service using the EXISTING Render PostgreSQL database.
+# No database is provisioned here, so the current database is preserved.
 services:
   - type: web
-    name: dekanat-app
+    name: mening-saytim
     runtime: node
-    region: frankfurt
-    plan: free            # prod uchun pullik (uxlamaydi)
+    region: oregon
+    plan: free
+    branch: main
+    autoDeployTrigger: commit
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /healthz
     envVars:
       - key: NODE_ENV
         value: production
+      # Enter the existing database's INTERNAL URL from Render (same region).
       - key: DATABASE_URL
-        fromDatabase:
-          name: dekanat-db
-          property: connectionString
+        sync: false
       - key: DB_SSL
         value: "false"
       - key: SESSION_SECRET
@@ -29,12 +25,13 @@ services:
         generateValue: true
       - key: ADMIN_LOGIN
         value: admin
+      # Set a strong initial admin password in the Render Dashboard.
       - key: ADMIN_PAROL
-        sync: false       # Render panelida qo'lda kiriting
+        sync: false
+      # Set to https://<your-service>.onrender.com after creating the service.
       - key: APP_URL
         sync: false
-      # Eslatmalar scheduler'i jarayon ichida ishlaydi (standart). Free tarifda uxlab qolsa,
-      # tashqi cron /internal/cron/eslatmalar ni har 1–5 daqiqada chaqirsin (README 5-bo'lim).
+      # Optional: add a Telegram bot token later in the Render Dashboard.
       - key: TELEGRAM_BOT_TOKEN
         sync: false
       - key: ESLATMA_INTERVAL_SEC

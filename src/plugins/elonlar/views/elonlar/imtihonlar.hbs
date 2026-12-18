@@ -1,0 +1,115 @@
+<div class="head">
+  <div>
+    <h1>Imtihon sanalari jadvali</h1>
+    <span class="muted">Oraliq, yakuniy nazoratlar va qayta topshirish jadvallari</span>
+  </div>
+  <div class="actions">
+    <a href="/elonlar" class="btn">← Barcha e'lonlar</a>
+    {{#if (or nav.admin nav.manager)}}
+      <a href="/admin/elonlar/yangi?kategoriya=imtihon" class="btn btn-primary">+ Imtihon qo'shish</a>
+    {{/if}}
+  </div>
+</div>
+
+{{!-- Filterlash paneli --}}
+<form method="get" action="/elonlar/imtihonlar" class="elon-inline-55cd0a5e8c card filters">
+  <div class="elon-inline-9bf647d04d">
+    <div class="elon-inline-af2bfe716d">
+      <label for="f-sana" class="elon-inline-cd9b6e92dd">Sana:</label>
+      <input type="date" id="f-sana" name="sana" value="{{filtrlanganSana}}" class="elon-inline-27d153e32c">
+    </div>
+
+    {{#if guruhlar.length}}
+      <div class="elon-inline-af2bfe716d">
+        <label for="f-guruh" class="elon-inline-cd9b6e92dd">Guruh:</label>
+        <select id="f-guruh" name="guruh" class="elon-inline-27d153e32c">
+          <option value="">Barcha guruhlar</option>
+          {{#each guruhlar}}
+            <option value="{{id}}" {{#if (eq id ../tanlanganGuruh)}}selected{{/if}}>{{nomi}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if fakultetlar.length}}
+      <div class="elon-inline-164a6917f5">
+        <label for="f-fakultet" class="elon-inline-cd9b6e92dd">Fakultet:</label>
+        <select id="f-fakultet" name="fakultet" class="elon-inline-27d153e32c">
+          <option value="">Barcha fakultetlar</option>
+          {{#each fakultetlar}}
+            <option value="{{id}}" {{#if (eq id ../tanlanganFakultet)}}selected{{/if}}>{{nomi}}</option>
+          {{/each}}
+        </select>
+      </div>
+    {{/if}}
+
+    <div class="elon-inline-a602572713">
+      <button type="submit" class="btn btn-primary btn-sm">Filtrlash</button>
+      {{#if (or filtrlanganSana tanlanganGuruh tanlanganFakultet)}}
+        <a href="/elonlar/imtihonlar" class="btn btn-sm">Tozalash</a>
+      {{/if}}
+    </div>
+  </div>
+</form>
+
+{{!-- Imtihonlar jadvali --}}
+{{#if imtihonlar.length}}
+  <div class="table-wrap">
+    <table class="stack">
+      <thead>
+        <tr>
+          <th>Fan nomi</th>
+          <th>Nazorat turi</th>
+          <th>Sana va vaqt</th>
+          <th>Muddat</th>
+          <th>Bino / Xona</th>
+          <th>Guruh / Kurs</th>
+          <th>Mas'ul</th>
+          <th class="actions">Amallar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each imtihonlar}}
+          <tr>
+            <td data-l="Fan nomi">
+              <strong><a href="/elonlar/{{elon_id}}">{{fan_nomi}}</a></strong>
+            </td>
+            <td data-l="Nazorat turi">
+              <span class="elon-inline-af8066b508 badge">{{nazorat_turi}}</span>
+            </td>
+            <td data-l="Sana va vaqt" class="mono">
+              <strong>{{sana imtihon_sanasi}}</strong><br>
+              <small class="muted">{{boshlanish_vaqti}}{{#if tugash_vaqti}}–{{tugash_vaqti}}{{/if}}</small>
+            </td>
+            <td data-l="Muddat">
+              {{#if taymer}}
+                {{#if (eq taymer.daraja 'bugun')}}<span class="badge b-rad_etildi">Bugun!</span>{{/if}}
+                {{#if (eq taymer.daraja 'ertaga')}}<span class="badge b-kutilmoqda">Ertaga</span>{{/if}}
+                {{#if (eq taymer.daraja 'kelgusi')}}<span class="elon-inline-55b9fcea24 badge">{{taymer.kun_matni}}</span>{{/if}}
+                {{#if (eq taymer.daraja 'otgan')}}<span class="badge b-off">O'tgan</span>{{/if}}
+              {{/if}}
+            </td>
+            <td data-l="Bino / Xona">
+              <strong>{{bino_xona}}</strong>
+            </td>
+            <td data-l="Guruh / Kurs">
+              {{#if guruh_nomi}}<strong>{{guruh_nomi}}</strong>{{else}}Barchasi{{/if}}
+              {{#if kurs}}<br><small class="muted">{{kurs}}-kurs</small>{{/if}}
+            </td>
+            <td data-l="Mas'ul">
+              {{#if masul_familiya}}{{masul_familiya}} {{masul_ism}}{{else}}<span class="muted">—</span>{{/if}}
+            </td>
+            <td data-l="Amallar" class="actions">
+              <a href="/elonlar/{{elon_id}}/kalendar.ics" title="Kalendarga qo'shish (.ics)" class="btn btn-sm">📅 .ics</a>
+              <a href="/elonlar/{{elon_id}}" class="btn btn-sm">Ko'rish →</a>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="card empty">
+    <p>Belgilangan filtrlar bo'yicha imtihon sanalari topilmadi.</p>
+  </div>
+{{/if}}

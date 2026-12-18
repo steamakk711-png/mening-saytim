@@ -1,0 +1,20 @@
+<section class="head"><div><a href="/volontyorlik">← Tadbirlar ro‘yxati</a><h1>{{tadbir.nomi}}</h1></div></section>
+<article class="card">
+  <div class="spread"><span class="badge">{{tadbir.status}}</span><span class="muted">{{sana tadbir.sana}}</span></div>
+  <p>{{tadbir.tavsif}}</p>
+  <p><strong>Tadbir turi:</strong> {{tadbir.turi}}</p>
+  <p><strong>Sana va vaqt:</strong> {{sana tadbir.sana}}, {{tadbir.boshlanish}}–{{tadbir.tugash}}</p>
+  <p><strong>Manzil:</strong> {{tadbir.manzil}}</p>
+  <p><strong>Volontyorlar:</strong> {{tadbir.bronlar_soni}} / {{tadbir.limit_soni}} (bo‘sh: {{tadbir.bosh_joy}})</p>
+  <p><strong>Bron muddati:</strong> {{tadbir.bron_muddati}}</p>
+  {{#if isStudent}}
+    {{#if tadbir.bron_qilganman}}
+      <span class="badge b-on">Siz ushbu tadbirga bron qilgansiz</span>
+      <a class="btn" href="/volontyorlik/bronlarim">Bronlarim</a>
+    {{else if (eq tadbir.status 'published')}}
+      {{#if (gt tadbir.bosh_joy 0)}}<form method="post" action="/volontyorlik/{{tadbir.id}}/bron" data-confirm="Ushbu tadbirga volontyor sifatida bron qilasizmi?"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button class="btn btn-primary" type="submit">Ixtiyoriy bron qilish</button></form>{{else}}<span class="badge b-off">Barcha joylar band</span>{{/if}}
+    {{/if}}
+  {{else}}
+    <a class="btn btn-primary" href="/admin/volontyorlik/{{tadbir.id}}/bronlar">Volontyorlar ro‘yxati</a> <a class="btn" href="/admin/volontyorlik/{{tadbir.id}}/tahrirlash">Tahrirlash</a>
+  {{/if}}
+</article>

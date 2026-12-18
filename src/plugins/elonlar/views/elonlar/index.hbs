@@ -1,0 +1,144 @@
+<div class="head">
+  <div>
+    <h1>E'lonlar va xabarnomalar</h1>
+    <span class="muted">Universitet yangiliklari, dekanat xabarlari va imtihon sanalari</span>
+  </div>
+  <div class="actions">
+    {{#if (or nav.admin nav.manager)}}
+      <a href="/admin/elonlar/yangi" class="btn btn-primary">+ Yangi e'lon</a>
+      <a href="/admin/elonlar" class="btn">Boshqaruv</a>
+    {{/if}}
+  </div>
+</div>
+
+{{!-- Muhim ogohlantirishlar banneri --}}
+{{#if bannerlar.length}}
+  <div class="mb">
+    {{#each bannerlar}}
+      <div class="elon-alert-border card choice-alert alert {{#if (eq daraja 'shoshilinch')}}err{{else}}warn{{/if}}">
+        <div class="spread">
+          <div>
+            <span class="badge {{#if (eq daraja 'shoshilinch')}}b-rad_etildi{{else}}b-kutilmoqda{{/if}}">
+              {{#if (eq daraja 'shoshilinch')}}SHOSHILINCH{{else}}MUHIM OGOHLANTIRISH{{/if}}
+            </span>
+            <strong class="elon-inline-c937f3b834"><a href="/elonlar/{{id}}">{{sarlavha}}</a></strong>
+          </div>
+          {{#if amal_muddati}}<small class="muted">Amal muddati: {{sana amal_muddati}} gacha</small>{{/if}}
+        </div>
+        {{#if qisqa_mazmun}}<p class="elon-inline-3eaa7b5ced mt">{{qisqa_mazmun}}</p>{{/if}}
+        <div class="elon-inline-b3960f07ef spread mt">
+          <small class="muted">{{sana created_at}}</small>
+          <div class="elon-inline-eba923c40f">
+            {{#if (not oqilgan)}}
+              <button
+                      hx-post="/elonlar/{{id}}/oqildi"
+                      hx-swap="outerHTML" class="btn btn-sm btn-green">
+                ✓ Tanishdim
+              </button>
+            {{else}}
+              <span class="badge b-on">✓ O'qilgan</span>
+            {{/if}}
+            <a href="/elonlar/{{id}}" class="btn btn-sm">Batafsil o'qish →</a>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{/if}}
+
+{{!-- Toifalar bo'yicha filter tablari --}}
+<div class="elon-inline-65cef6494a filters card">
+  <div class="elon-inline-0c29fb9a55">
+    <div class="elon-inline-1a1daae3ce">
+      <a href="/elonlar" class="btn btn-sm {{#if (not kategoriya)}}btn-primary{{/if}}">Barchasi</a>
+      <a href="/elonlar?kategoriya=yangilik" class="btn btn-sm {{#if (eq kategoriya 'yangilik')}}btn-primary{{/if}}">Universitet yangiliklari</a>
+      <a href="/elonlar/imtihonlar" class="btn btn-sm {{#if (eq kategoriya 'imtihon')}}btn-primary{{/if}}">Imtihon sanalari</a>
+      <a href="/elonlar?kategoriya=dekanat" class="btn btn-sm {{#if (eq kategoriya 'dekanat')}}btn-primary{{/if}}">Dekanat xabarlari</a>
+      <a href="/elonlar?kategoriya=muhim" class="btn btn-sm {{#if (eq kategoriya 'muhim')}}btn-primary{{/if}}">Muhim ogohlantirishlar</a>
+    </div>
+
+    <form method="get" action="/elonlar" class="elon-inline-56c1477539">
+      {{#if kategoriya}}<input type="hidden" name="kategoriya" value="{{kategoriya}}">{{/if}}
+      <input type="search" name="q" value="{{q}}" placeholder="Qidiruv..." class="elon-inline-ea75eaebf9">
+      <button type="submit" class="btn btn-sm">Izlash</button>
+      {{#if q}}<a href="/elonlar{{#if kategoriya}}?kategoriya={{kategoriya}}{{/if}}" class="btn btn-sm">X</a>{{/if}}
+    </form>
+  </div>
+</div>
+
+{{!-- E'lonlar ro'yxati --}}
+<div class="elonlar-list">
+  {{#each elonlar}}
+    <div class="elon-pinned-card card {{#if is_pinned}}choice-pinned{{/if}}">
+      <div class="spread">
+        <div>
+          {{#if (eq kategoriya 'yangilik')}}<span class="elon-inline-d989e5a3e3 badge">Yangilik</span>{{/if}}
+          {{#if (eq kategoriya 'imtihon')}}<span class="elon-inline-af8066b508 badge">Imtihon</span>{{/if}}
+          {{#if (eq kategoriya 'dekanat')}}<span class="elon-inline-721fffeda5 badge">Dekanat</span>{{/if}}
+          {{#if (eq kategoriya 'muhim')}}<span class="elon-inline-b7a3cb3724 badge">Muhim</span>{{/if}}
+
+          {{#if (eq daraja 'shoshilinch')}}<span class="badge b-rad_etildi">Shoshilinch</span>{{/if}}
+          {{#if is_pinned}}<span class="badge b-tasdiqlandi">Qadalgan</span>{{/if}}
+
+          {{#if taymer}}
+            {{#if (eq taymer.daraja 'bugun')}}<span class="badge b-rad_etildi">Bugun!</span>{{/if}}
+            {{#if (eq taymer.daraja 'ertaga')}}<span class="badge b-kutilmoqda">Ertaga</span>{{/if}}
+            {{#if (eq taymer.daraja 'kelgusi')}}<span class="elon-inline-55b9fcea24 badge">{{taymer.kun_matni}}</span>{{/if}}
+            {{#if (eq taymer.daraja 'otgan')}}<span class="badge b-off">O'tgan</span>{{/if}}
+          {{/if}}
+
+          {{#if fakultet_nomi}}<span class="elon-inline-d9d0681320 muted">{{fakultet_nomi}}</span>{{/if}}
+          {{#if guruh_nomi}}<span class="elon-inline-c5824837be muted">({{guruh_nomi}})</span>{{/if}}
+        </div>
+        <div class="elon-inline-eba923c40f">
+          <small class="muted">{{sana created_at}}</small>
+        </div>
+      </div>
+
+      <h2 class="elon-inline-d7c73290a4">
+        <a href="/elonlar/{{id}}" class="elon-inline-30f468762b">{{sarlavha}}</a>
+      </h2>
+
+      {{#if (eq kategoriya 'imtihon')}}
+        {{#if fan_nomi}}
+          <div class="elon-inline-504278b337">
+            <strong>Fan:</strong> {{fan_nomi}} &nbsp;·&nbsp;
+            <strong>Nazorat:</strong> {{nazorat_turi}} &nbsp;·&nbsp;
+            <strong>Sana:</strong> {{sana imtihon_sanasi}} {{boshlanish_vaqti}} &nbsp;·&nbsp;
+            <strong>Xona:</strong> {{bino_xona}}
+          </div>
+        {{/if}}
+      {{/if}}
+
+      {{#if qisqa_mazmun}}
+        <p class="elon-inline-7f3cbaf643 muted">{{qisqa_mazmun}}</p>
+      {{/if}}
+
+      <div class="elon-inline-24fb292ebd spread mt">
+        <small class="muted">
+          Chop etdi: {{muallif_familiya}} {{muallif_ism}}
+          {{#if korishlar_soni}}· {{korishlar_soni}} marta ko'rildi{{/if}}
+        </small>
+
+        <div class="elon-inline-eba923c40f">
+          {{#if (not oqilgan)}}
+            <button
+                    hx-post="/elonlar/{{id}}/oqildi"
+                    hx-swap="outerHTML"
+                    title="E'lon bilan tanishganingizni tasdiqlash" class="btn btn-sm btn-green">
+              ✓ O'qidim
+            </button>
+          {{else}}
+            <span class="badge b-on">✓ O'qilgan</span>
+          {{/if}}
+          <a href="/elonlar/{{id}}" class="btn btn-sm">Batafsil →</a>
+        </div>
+      </div>
+    </div>
+  {{else}}
+    <div class="card empty">
+      <p class="elon-inline-ff227d0632">Hech qanday e'lon topilmadi.</p>
+      {{#if q}}<p class="mt"><a href="/elonlar">Barcha e'lonlarga qaytish</a></p>{{/if}}
+    </div>
+  {{/each}}
+</div>

@@ -1,0 +1,14 @@
+<section class="head spread">
+  <div><h1>Iqtidorli talabalar</h1><p class="muted">Tadbir, olimpiada, sport va boshqa yutuqlaringizni yuboring.</p></div>
+  <div class="actions"><a class="btn btn-blue" href="/iqtidorli_talabalar/takliflar">Menga kelgan takliflar</a><a class="btn btn-primary" href="/iqtidorli_talabalar/yangi">+ Yutuq qo‘shish</a></div>
+</section>
+<section class="card">
+  <h2>Mening yutuqlarim</h2>
+  {{#if rows.length}}
+  <div class="table-wrap"><table class="table stack"><thead><tr><th>Nomi</th><th>Yo‘nalish</th><th>Sana</th><th>Holat</th><th></th></tr></thead><tbody>
+    {{#each rows}}
+    <tr><td data-l="Nomi"><a href="/iqtidorli_talabalar/{{id}}">{{nomi}}</a></td><td data-l="Yo‘nalish">{{lookup ../typeLabels turi}}</td><td data-l="Sana">{{this.sana}}</td><td data-l="Holat"><span class="badge">{{lookup ../statusLabels status}}</span></td><td class="actions"><a class="btn btn-sm" href="/iqtidorli_talabalar/{{id}}">Ko‘rish</a>{{#if (eq status 'kutilmoqda')}} <a class="btn btn-sm" href="/iqtidorli_talabalar/{{id}}/tahrirlash">Tahrirlash</a>{{/if}}</td></tr>
+    {{/each}}
+  </tbody></table></div>
+  {{else}}<p class="empty">Hozircha yutuqlar kiritilmagan. Birinchi yutug‘ingizni qo‘shing.</p>{{/if}}
+</section>

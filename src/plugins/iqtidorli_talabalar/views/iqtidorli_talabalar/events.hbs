@@ -1,0 +1,21 @@
+<section class="head spread">
+  <div><h1>Tadbirlar va olimpiadalar</h1><p class="muted">Mos fakultetlarga birinchi navbatda, boshqa fakultetlardagi iqtidorli talabalarga esa tasdiqlangan yutuqlari asosida taklif yuboriladi.</p></div>
+  <a class="btn btn-primary" href="/iqtidorli_talabalar/tadbirlar/yangi">+ Tadbir yaratish</a>
+</section>
+<div class="grid two">
+  {{#each events}}
+    <article class="card">
+      <p><span class="badge b-qabul_qilindi">{{turi_label}}</span> <span class="muted">{{this.sana}} · {{boshlanish_vaqti}}</span></p>
+      <h2><a href="/iqtidorli_talabalar/tadbirlar/{{id}}">{{nomi}}</a></h2>
+      <p class="muted">{{manzil}}</p>
+      <div class="grid stats">
+        <div class="stat"><span>Takliflar</span><b>{{takliflar_soni}}</b></div>
+        <div class="stat green"><span>Qabul qilgan</span><b>{{qabul_qildi}}</b></div>
+        <div class="stat"><span>Rad etgan</span><b>{{rad_etdi}}</b></div>
+      </div>
+      <a class="btn btn-blue" href="/iqtidorli_talabalar/tadbirlar/{{id}}">Takliflar ro‘yxatini ko‘rish</a>
+    </article>
+  {{else}}
+    <div class="card empty">Hozircha tadbirlar yaratilmagan.</div>
+  {{/each}}
+</div>

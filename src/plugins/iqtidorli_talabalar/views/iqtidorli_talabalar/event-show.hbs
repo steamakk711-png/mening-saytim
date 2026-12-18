@@ -1,0 +1,12 @@
+<section class="head spread"><div><h1>{{event.nomi}}</h1><p class="muted">{{event.sana}} · {{event.boshlanish_vaqti}} · {{event.manzil}}</p></div><a class="btn" href="/iqtidorli_talabalar/tadbirlar">Orqaga</a></section>
+<div class="grid stats">
+  <div class="stat"><span>Taklif yuborilgan</span><b>{{event.takliflar_soni}}</b></div>
+  <div class="stat green"><span>Qabul qilgan</span><b>{{event.qabul_qildi}}</b></div>
+  <div class="stat"><span>Javob kutilmoqda</span><b>{{event.javobsiz}}</b></div>
+  <div class="stat"><span>Rad etgan</span><b>{{event.rad_etdi}}</b></div>
+</div>
+<section class="card"><h2>Taklif yuborilgan talabalar ro‘yxati</h2>
+  <div class="table-wrap"><table class="table stack"><thead><tr><th>Talaba</th><th>Fakultet / guruh</th><th>Taklif sababi</th><th>Javob</th><th>Javob vaqti</th></tr></thead><tbody>
+  {{#each invitations}}<tr><td data-l="Talaba">{{familiya}} {{ism}} {{ochestva}}</td><td data-l="Fakultet / guruh">{{fakultet_nomi}} / {{guruh}}</td><td data-l="Taklif sababi">{{tavsiya_izohi}}</td><td data-l="Javob">{{#if (eq javob 'qabul_qildi')}}<span class="badge b-qabul_qilindi">Qabul qildi</span>{{else if (eq javob 'rad etdi')}}<span class="badge b-rad_etildi">Rad etdi</span>{{else}}<span class="badge b-kutilmoqda">Javob kutilmoqda</span>{{/if}}</td><td data-l="Javob vaqti">{{javob_vaqti}}</td></tr>{{else}}<tr><td colspan="5">Hozircha taklif yuborilmagan.</td></tr>{{/each}}
+  </tbody></table></div>
+</section>

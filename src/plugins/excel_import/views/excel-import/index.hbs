@@ -1,0 +1,5 @@
+<section class="page-head"><div><h1>Excel orqali ma’lumot import qilish</h1><p class="muted">Fakultetlar, yo‘nalishlar, guruhlar va talabalarni bitta Excel fayl orqali kiriting.</p></div></section>
+<section class="card"><h2>1. Excel shablonini yuklab oling</h2><p>Shablonda 4 ta varaq mavjud. Ustun nomlarini o‘zgartirmang.</p><p><a class="btn" href="/admin/excel-import/shablon">Excel shablonini yuklab olish (.xlsx)</a></p>
+<h2>2. Ma’lumotlarni to‘ldiring</h2><ul><li><b>Fakultetlar:</b> nomi</li><li><b>Yonalishlar:</b> nomi, fakultet</li><li><b>Guruhlar:</b> nomi, kurs, fakultet, yonalish</li><li><b>Talabalar:</b> familiya, ism, otasining_ismi, login, parol, guruh, kurs, telefon</li></ul>
+<p class="muted">Talaba paroli kamida 8 belgidan iborat bo‘lishi kerak. Birinchi kirishda parolni almashtirish talab qilinadi.</p>
+<h2>3. Faylni yuklang va tekshiring</h2><form method="post" action="/admin/excel-import/preview" enctype="multipart/form-data">{{> csrf}}<label for="excel">Excel fayl (.xlsx), maksimum 5 MB</label><input id="excel" type="file" name="excel" accept=".xlsx" required><button class="btn" type="submit">Faylni tekshirish</button></form></section>

@@ -11,14 +11,14 @@ const nowTime = (d = new Date()) => timeFmt.format(d).replace(/^24/, '00');
 
 /** 'YYYY-MM-DD' + n kun */
 function addDays(ymd, n) {
-  const [y, m, d] = ymd.split('-').map(Number);
+  const [y, m, d] = String(ymd).slice(0, 10).split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d + n));
   return dt.toISOString().slice(0, 10);
 }
 
 /** ISO hafta kuni: 1=Du ... 7=Ya */
 function isoDow(ymd) {
-  const [y, m, d] = ymd.split('-').map(Number);
+  const [y, m, d] = String(ymd).slice(0, 10).split('-').map(Number);
   const w = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
   return w === 0 ? 7 : w;
 }
@@ -46,7 +46,16 @@ const KUNLAR = ['', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', '
 const KUN_QISQA = ['', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
 
 /** '2026-10-19' -> '19.10.2026' */
-const fmtDate = (ymd) => (ymd ? ymd.split('-').reverse().join('.') : '');
+function fmtDate(ymd) {
+  if (!ymd) return '';
+  if (ymd instanceof Date) {
+    if (Number.isNaN(ymd.getTime())) return '';
+    return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric' }).format(ymd);
+  }
+  const value = String(ymd);
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return match ? `${match[3]}.${match[2]}.${match[1]}` : value;
+}
 
 /** Sig'im: slot rejimida min(max, davomiylik/slot), jonli rejimda max */
 function sigim({ start_time, end_time, slot_min, max_navbat }) {

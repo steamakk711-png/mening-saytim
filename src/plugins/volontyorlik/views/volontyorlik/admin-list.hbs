@@ -1,0 +1,6 @@
+<section class="head"><div><h1>Volontyorlik boshqaruvi</h1><p class="muted">Tadbirlar va volontyorlar bronlarini boshqaring.</p></div><a class="btn btn-primary" href="/admin/volontyorlik/yangi">+ Yangi tadbir</a></section>
+{{#if tadbirlar.length}}
+<div class="table-wrap"><table class="table stack"><thead><tr><th>Tadbir</th><th>Sana</th><th>Limit</th><th>Bronlar</th><th>Bo‘sh joy</th><th>Holat</th><th>Amallar</th></tr></thead><tbody>
+{{#each tadbirlar}}<tr><td data-l="Tadbir"><strong>{{nomi}}</strong><div class="muted">{{fakultet_nomi}}</div></td><td data-l="Sana">{{sana sana}}</td><td data-l="Limit">{{limit_soni}}</td><td data-l="Bronlar">{{bronlar_soni}}</td><td data-l="Bo‘sh joy">{{bosh_joy}}</td><td data-l="Holat"><span class="badge">{{status}}</span></td><td data-l="Amallar" class="actions"><a href="/admin/volontyorlik/{{id}}">Ko‘rish</a> · <a href="/admin/volontyorlik/{{id}}/tahrirlash">Tahrirlash</a> · <a href="/admin/volontyorlik/{{id}}/bronlar">Ro‘yxat</a></td></tr>{{/each}}
+</tbody></table></div>
+{{else}}<div class="card empty">Hozircha tadbirlar yaratilmagan.</div>{{/if}}
