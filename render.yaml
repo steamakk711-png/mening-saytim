@@ -31,8 +31,6 @@ services:
       # Set to https://<your-service>.onrender.com after creating the service.
       - key: APP_URL
         sync: false
-      # Optional: add a Telegram bot token later in the Render Dashboard.
-      - key: TELEGRAM_BOT_TOKEN
-        sync: false
+      # TELEGRAM_BOT_TOKEN is optional; add it manually only when enabling the bot.
       - key: ESLATMA_INTERVAL_SEC
         value: "60"
