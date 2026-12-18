@@ -63,7 +63,8 @@ test('elonlar: admin universitet yangiligi yarata oladi', async () => {
 
   const showRes = await agent.get(newUrl);
   assert.equal(showRes.status, 200);
-  assert.match(showRes.text, /Yangi o'quv yili boshlanishi haqida/);
+  // Handlebars safely HTML-escapes apostrophes in rendered text.
+  assert.match(showRes.text, /Yangi o&#x27;quv yili boshlanishi haqida/);
   assert.match(showRes.text, /Qadalgan/);
 });
 
@@ -125,7 +126,9 @@ test('elonlar: talaba e\'lonni ochganda yoki tugmani bosganda o\'qilgan deb belg
   assert.equal(oqilgan.length, 1, 'Avtomatik o\'qilgan deb qayd etilgan');
 
   // htmx orqali ham qayta bosilganda xato bermasligi
-  const btnRes = await tAgent.post(`/elonlar/${elon.id}/oqildi`).set('HX-Request', 'true');
+  const btnRes = await tAgent.post(`/elonlar/${elon.id}/oqildi`)
+    .set('HX-Request', 'true')
+    .set('X-CSRF-Token', tAgent.csrf);
   assert.equal(btnRes.status, 200);
   assert.match(btnRes.text, /O'qildi/);
 });
